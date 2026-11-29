@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIHONIUM (Nh - 113) — Nguyên Tố Siêu Nặng 7p¹, RIKEN Nishina Center &amp; Chuỗi Phân Rã α</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                        },
+                        nh113: {
+                            rose: '#f43f5e',
+                            amber: '#f59e0b',
+                            cyan: '#06b6d4',
+                            indigo: '#6366f1',
+                        }
+                    },
+                    boxShadow: {
+                        'nh113-rose': '0 0 28px rgba(244, 63, 94, 0.34), 0 0 56px rgba(245, 158, 11, 0.22)',
+                        'nh113-cyan': '0 0 28px rgba(6, 182, 212, 0.34), 0 0 56px rgba(99, 102, 241, 0.22)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Lưới tọa độ khoa học mờ trên nền slate-950 */
+        .scientific-grid {
+            background-color: #020617;
+            background-image:
+                linear-gradient(to right, rgba(244, 63, 94, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.045) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Thẻ kính mờ chuẩn phòng thí nghiệm hạt nhân siêu nặng */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        /* Huy hiệu Nh-113 gradient đỏ hồng - hổ phách - lục lam */
+        .nh-badge-grad {
+            background: linear-gradient(135deg, #f43f5e, #f59e0b, #06b6d4);
+        }
+    </style>
+</head>
+<body class="scientific-grid text-slate-200 font-sans antialiased selection:bg-rose-500/30 selection:text-rose-200 overflow-x-hidden">
+
+    <!-- Ánh sáng nền đỏ hồng mặt trời, hổ phách và lục lam -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-44 -left-44 w-[32rem] h-[32rem] bg-rose-500/14 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-44 w-[36rem] h-[36rem] bg-amber-500/12 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] bg-cyan-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- 1. THANH ĐIỀU HƯỚNG DÍNH PHÍA TRÊN (#top) -->
+    <nav id="top" class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/85 border-b border-rose-500/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Huy hiệu Nh-113 · NIHONIUM -->
+                <a href="#top" class="flex items-center gap-3 group flex-shrink-0">
+                    <span class="nh-badge-grad px-2.5 h-9 rounded-xl flex items-center justify-center text-slate-950 font-mono font-extrabold text-sm tracking-tight shadow-nh113-rose group-hover:scale-105 transition-transform">
+                        Nh-113
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="font-bold tracking-wider text-white text-sm sm:text-base leading-none">
+                            Nh-113 · NIHONIUM
+                        </span>
+                        <span class="text-[10px] font-mono text-amber-300 tracking-widest mt-0.5">
+                            Z = 113 • [286] u • [Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹ • Nhóm 13, Chu kỳ 7
+                        </span>
+                    </div>
+                </a>
+
+                <!-- 6 liên kết điều hướng mượt -->
+                <div class="hidden lg:flex items-center space-x-5 text-sm font-medium text-slate-300">
+                    <a href="#overview" class="hover:text-rose-300 transition-colors">Tổng quan</a>
+                    <a href="#atom" class="hover:text-amber-300 transition-colors">Nguyên tử ²⁸⁶Nh</a>
+                    <a href="#history" class="hover:text-cyan-300 transition-colors">Lịch sử &amp; Phổ</a>
+                    <a href="#lab" class="hover:text-rose-300 transition-colors">Phòng thí nghiệm</a>
+                    <a href="#applications" class="hover:text-amber-300 transition-colors">Ứng dụng &amp; Tầm nhìn</a>
+                    <a href="#quiz" class="hover:text-cyan-300 transition-colors">Trắc nghiệm</a>
+                </div>
+
+                <!-- Nút mở nhanh Phòng thí nghiệm -->
+                <div class="flex items-center">
+                    <a href="#lab" class="px-3.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-400/40 text-rose-200 hover:bg-rose-500/25 hover:shadow-nh113-rose transition-all flex items-center gap-1.5 text-xs sm:text-sm font-mono font-bold">
+                        <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 3h6"/><path d="M10 9V3"/><path d="M14 9V3"/><path d="M10 9l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9"/>
+                        </svg>
+                        <span>Phòng thí nghiệm</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION & THẺ Ô NGUYÊN TỐ TUẦN HOÀN TƯƠNG TÁC Nh - 113 (#overview) -->
+    <header id="overview" class="relative z-10 pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-800/80 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Cột trái: Eyebrow badge, tiêu đề, tổng quan, nút hành động & lưới 6 chỉ số -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full glass-card border border-rose-500/35 text-xs font-mono">
+                        <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+                        <span class="text-rose-300">NGUYÊN TỐ SIÊU NẶNG · NHÓM 13 · CHU KỲ 7 · KHỐI p</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-amber-300">RIKEN NISHINA CENTER · NIHON (NHẬT BẢN)</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-rose-300 via-amber-300 to-cyan-300">
+                            Nihonium (Nh - 113)
+                        </span>
+                        <span class="block text-xl sm:text-3xl lg:text-4xl font-semibold text-slate-300 mt-2">
+                            Kim loại siêu nặng khối p cấu hình [Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹, tổng hợp tại RIKEN và chuỗi phân rã α siêu nặng
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300/90 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        <strong class="text-white">Nihonium (Nh, Z = 113)</strong> là nguyên tố siêu nặng đầu tiên được khám phá và đặt tên bởi các nhà khoa học tại <strong class="text-rose-300">Trung tâm RIKEN Nishina (Nhật Bản)</strong>, lấy tên từ <strong class="text-amber-300">Nihon</strong> (tên tiếng Nhật của Nhật Bản) và được IUPAC chính thức công nhận năm <strong class="text-cyan-300">2016</strong>. Với cấu hình hóa trị <span class="font-mono text-rose-300 font-semibold">[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹</span>, sự tách spin-quỹ đạo mạnh làm hạ thấp mức <span class="font-mono text-amber-300">7p₁/₂</span> trong khi lớp <span class="font-mono text-cyan-300">7s²</span> co rút tương đối tính, giúp đồng vị bền nhất đã biết <strong class="text-white">²⁸⁶Nh</strong> đạt chu kỳ bán rã <span class="font-mono text-amber-300">t₁/₂ ≈ 9,5 giây</span> chủ yếu qua phân rã <strong class="text-rose-300">alpha (α)</strong>.
+                    </p>
+
+                    <!-- Nút điều hướng -->
+                    <div class="flex flex-wrap gap-4 pt-1">
+                        <a href="#atom" class="px-6 py-3.5 rounded-xl nh-badge-grad text-slate-950 font-bold text-sm sm:text-base shadow-nh113-rose hover:scale-[1.02] transition-all flex items-center gap-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/>
+                            </svg>
+                            <span>Mô Hình Nguyên Tử ²⁸⁶Nh</span>
+                        </a>
+                        <a href="#lab" class="px-6 py-3.5 rounded-xl glass-card border border-cyan-400/45 hover:border-cyan-400 text-cyan-200 font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M9 3h6"/><path d="M10 9V3"/><path d="M14 9V3"/><path d="M10 9l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9"/>
+                            </svg>
+                            <span>Phòng Thí Nghiệm Hợp Hạch &amp; Chuỗi α</span>
+                        </a>
+                    </div>
+
+                    <!-- Lưới 6 chỉ số tổng quan -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-4">
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-rose-400/45 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Số hiệu &amp; Khối lượng</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-rose-300 mt-1.5">Z = 113 · [286] u</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Chu kỳ 7 · Khối p</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-amber-400/45 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Cấu hình electron</div>
+                            <div class="text-[11px] font-mono font-extrabold text-amber-300 mt-1.5">[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹</div>
+                            <div class="text-[10px] text-amber-200/80 mt-0.5">Tách spin-quỹ đạo 7p</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-cyan-400/45 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Nhóm &amp; Phân loại</div>
+                            <div class="text-[11px] font-mono font-extrabold text-cyan-300 mt-1.5">Khối p · Nhóm 13</div>
+                            <div class="text-[10px] text-cyan-200/80 mt-0.5">Kim loại siêu nặng</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-indigo-400/45 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Nóng chảy dự đoán</div>
+                            <div class="text-[11px] font-mono font-extrabold text-indigo-300 mt-1.5">T_nc ~ 430 °C</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">ρ ~ 16 g/cm³ (dự đoán)</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-amber-400/45 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Đồng vị sống lâu nhất</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-amber-300 mt-1.5">²⁸⁶Nh (t₁/₂ ≈ 9,5 s)</div>
+                            <div class="text-[10px] text-amber-200/80 mt-0.5">N = 173 neutron</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-rose-400/45 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Chế độ phân rã</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-rose-300 mt-1.5">Phân rã α</div>
+                            <div class="text-[10px] text-rose-200/80 mt-0.5">Chuỗi Rg → Mt → Bh → Db</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thẻ ô nguyên tố tuần hoàn tương tác Nh - 113 chuyển đổi 2 chế độ -->
+                <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                    <div id="nh113PeriodicTile" role="button" tabindex="0"
+                        title="Nhấp để chuyển đổi giữa Chế độ A: Siêu nặng 7p¹ & Nhóm 13 và Chế độ B: Tổng hợp ²⁰⁹Bi + ⁷⁰Zn & Chuỗi α"
+                        class="relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass-card border-2 border-rose-400/65 shadow-nh113-rose transition-all duration-500 hover:scale-[1.02]">
+
+                        <div class="flex justify-between items-start">
+                            <span id="tileZ113" class="font-mono text-4xl font-extrabold text-rose-300 transition-colors">113</span>
+                            <div class="text-right">
+                                <span id="tileBadge113" class="inline-block px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 font-mono text-[10px] border border-rose-400/40 transition-all">
+                                    Siêu nặng 7p¹ &amp; Nhóm 13
+                                </span>
+                                <div class="text-xs font-mono text-slate-400 mt-1.5">2, 8, 18, 32, 32, 18, 3</div>
+                            </div>
+                        </div>
+
+                        <div class="my-5 text-center">
+                            <div id="tileSymbol113" class="text-8xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-rose-200 to-amber-300 drop-shadow-[0_0_20px_rgba(244,63,94,0.65)] transition-all duration-500">
+                                Nh
+                            </div>
+                            <div class="text-xl font-bold tracking-widest text-white uppercase mt-1.5">
+                                Nihonium
+                            </div>
+                            <div id="tileSub113" class="text-xs font-mono text-amber-300 mt-1">
+                                [286] u • [Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹ • Khối p Nhóm 13
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-2xl bg-slate-950/85 border border-slate-800/90 space-y-1.5 text-[11px] font-mono">
+                            <div class="flex justify-between">
+                                <span id="tileKey1Label" class="text-slate-400">Hiệu ứng lượng tử:</span>
+                                <span id="tileKey1Val" class="text-rose-300 font-bold">Co rút 7s² &amp; tách 7p₁/₂</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span id="tileKey2Label" class="text-slate-400">Hóa trị tiêu biểu:</span>
+                                <span id="tileKey2Val" class="text-amber-300 font-bold">Nh⁺ (ổn định) / Nh³⁺</span>
+                            </div>
+                            <div id="tileSummary113" class="text-slate-300 font-sans pt-1 border-t border-slate-800/70">
+                                Electron hóa trị đơn lẻ 7p¹ nằm trên lớp vỏ 7s² co rút tương đối tính mạnh, khiến trạng thái +1 (Nh⁺) trở nên nổi bật hơn trong Nhóm 13.
+                            </div>
+                        </div>
+
+                        <div class="mt-3 flex items-center justify-between gap-2">
+                            <button type="button" id="toggleNh113TileBtn"
+                                class="w-full py-2 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/40 text-rose-200 font-mono text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                                <svg class="w-3.5 h-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                                </svg>
+                                <span id="toggleNh113TileLabel">Đổi sang: Tổng hợp ²⁰⁹Bi + ⁷⁰Zn &amp; Chuỗi α</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-24">
+
+        <!-- 3. MÔ HÌNH NGUYÊN TỬ & HẠT NHÂN ²⁸⁶Nh TƯƠNG TÁC (#atom) -->
+        <section id="atom" class="scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full nh-badge-grad shadow-nh113-rose"></span>
+                        Mô Hình Nguyên Tử &amp; Hạt Nhân Nihonium-286 (²⁸⁶Nh)
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Hạt nhân <span class="text-rose-300 font-mono">²⁸⁶Nh</span> gồm <span class="text-rose-400 font-mono">113 proton</span> và <span class="text-slate-200 font-mono">173 neutron</span> dao động tại tâm, bao quanh bởi <span class="text-amber-300 font-mono">113 electron</span> trên 7 lớp vỏ (<span class="font-mono text-white">K:2, L:8, M:18, N:32, O:32, P:18, Q:3</span>), làm nổi bật phân lớp <span class="font-mono text-indigo-300">5f¹⁴</span> (lớp O), <span class="font-mono text-cyan-300">6d¹⁰</span> (lớp P), cặp <span class="font-mono text-amber-300">7s²</span> co rút và electron hóa trị <span class="font-mono text-rose-300">7p¹</span> (lớp Q).
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-300 glass-card px-3.5 py-2 rounded-xl border border-slate-800">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-400 inline-block"></span> Proton (113)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span> Neutron (173)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block shadow-[0_0_8px_#f59e0b]"></span> 7p¹ &amp; 7s²</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 glass-card border border-slate-800 rounded-3xl p-4 sm:p-6">
+                <!-- Khung Canvas Nguyên tử Nh-286 -->
+                <div class="lg:col-span-7 relative rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center min-h-[450px] sm:min-h-[540px]" id="nh113-atom-wrapper">
+                    <canvas id="nh113AtomCanvas" class="w-full h-full block"></canvas>
+
+                    <!-- HUD thông tin nguyên tử -->
+                    <div class="absolute top-3 left-3 pointer-events-none font-mono text-[11px] sm:text-xs bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 space-y-0.5 max-w-[92%]">
+                        <div class="text-slate-300">HẠT NHÂN: <span class="text-rose-300">²⁸⁶Nh (113p + 173n) • t₁/₂ ≈ 9,5 s</span></div>
+                        <div id="nh113PulseHud" class="text-amber-300">CẤU HÌNH: [Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹ • SẴN SÀNG PHÁT XUNG α (⁴He²⁺) &amp; γ</div>
+                    </div>
+                </div>
+
+                <!-- Bảng điều khiển & kiểm tra 7 lớp vỏ (K → Q) -->
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-4 bg-slate-900/90 p-5 rounded-2xl border border-slate-800">
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+                            <h3 class="font-bold text-white text-base sm:text-lg flex items-center gap-2">
+                                <svg class="w-4 h-4 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+                                </svg>
+                                <span>Điều Khiển ²⁸⁶Nh</span>
+                            </h3>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <button type="button" id="nh113AlphaGammaBtn"
+                                    class="px-2.5 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/45 text-rose-200 font-mono text-[11px] font-bold hover:bg-rose-500/30 transition-all flex items-center gap-1 cursor-pointer">
+                                    <svg class="w-3.5 h-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                                    </svg>
+                                    <span>Phát xung α (⁴He²⁺) &amp; γ</span>
+                                </button>
+                                <button type="button" id="nh113PlayPauseBtn"
+                                    class="px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 font-mono text-xs font-bold hover:bg-rose-500/30 transition-all cursor-pointer">
+                                    Tạm dừng
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Thanh trượt tốc độ quay -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <label for="nh113SpeedSlider" class="text-slate-300 font-medium">Tốc độ quay quỹ đạo electron</label>
+                                <span id="nh113SpeedValue" class="font-mono text-rose-400 font-bold">1.0x</span>
+                            </div>
+                            <input type="range" id="nh113SpeedSlider" min="0.2" max="2.5" step="0.1" value="1"
+                                class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-rose-400">
+                        </div>
+
+                        <!-- Bật/tắt đường quỹ đạo -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Hiển thị 7 quỹ đạo lớp vỏ</div>
+                                <div class="text-[11px] text-slate-400">K, L, M, N, O, P, Q (113 electron)</div>
+                            </div>
+                            <button type="button" id="toggleNh113OrbitsBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-rose-500 transition-colors duration-200">
+                                <span id="toggleNh113OrbitsKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Chuyển đổi phép chiếu 2D / 3D -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Phép chiếu quỹ đạo 2D / 3D</div>
+                                <div class="text-[11px] text-slate-400">Mặt phẳng 2D hoặc nghiêng không gian 3D</div>
+                            </div>
+                            <button type="button" id="toggleNh1133DBtn"
+                                class="px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 font-mono text-xs font-bold hover:bg-amber-500/30 transition-all cursor-pointer">
+                                Phép chiếu: 3D
+                            </button>
+                        </div>
+
+                        <!-- Nhấn mạnh phân lớp tương đối tính 7p¹ vs 7s² -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Nhấn mạnh phân lớp 7p¹ vs 7s²</div>
+                                <div class="text-[11px] text-slate-400">Làm nổi bật tương tác spin-quỹ đạo lớp Q</div>
+                            </div>
+                            <button type="button" id="toggleNh113RelEmphasisBtn"
+                                class="px-3 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-mono text-xs font-bold hover:bg-cyan-500/30 transition-all cursor-pointer">
+                                7p¹ vs 7s²: Bật
+                            </button>
+                        </div>
+
+                        <!-- Tóm tắt hiệu ứng tương đối tính 7p¹ & 7s² -->
+                        <div class="p-2.5 rounded-xl bg-slate-950 border border-amber-500/30 space-y-1">
+                            <div class="text-[11px] font-mono text-amber-300 font-bold">TÁCH SPIN-QUỸ ĐẠO 7p₁/₂ – 7p₃/₂ &amp; CO RÚT 7s²</div>
+                            <p class="text-[11px] text-slate-300 leading-relaxed">
+                                Ở <span class="font-mono text-rose-300">Z = 113</span>, electron đơn lẻ <span class="font-mono text-rose-300">7p¹</span> rơi vào phân mức <span class="font-mono text-amber-300">7p₁/₂</span> ổn định hơn nhiều so với <span class="font-mono text-cyan-300">7p₃/₂</span>, trong khi <span class="font-mono text-amber-300">7s²</span> co rút sâu làm nổi bật trạng thái <span class="font-mono text-white">Nh⁺</span>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Bảng kiểm tra 7 lớp vỏ tương tác (K → Q) -->
+                    <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+                        <div class="flex justify-between items-center text-xs font-mono">
+                            <span class="text-slate-400 uppercase">Kiểm tra 7 lớp vỏ (nhấp K → Q)</span>
+                            <span class="text-amber-300 font-bold">5f¹⁴ 6d¹⁰ 7s² 7p¹ • 113 e⁻</span>
+                        </div>
+                        <div class="grid grid-cols-4 sm:grid-cols-7 gap-1 text-center font-mono">
+                            <button type="button" data-nh-shell="K"
+                                class="nh-shell-item p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-rose-400/60 transition-all cursor-pointer">
+                                <div class="text-[9px] text-slate-400">K (n=1)</div>
+                                <div class="text-xs font-bold text-white">2</div>
+                            </button>
+                            <button type="button" data-nh-shell="L"
+                                class="nh-shell-item p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-rose-400/60 transition-all cursor-pointer">
+                                <div class="text-[9px] text-slate-400">L (n=2)</div>
+                                <div class="text-xs font-bold text-white">8</div>
+                            </button>
+                            <button type="button" data-nh-shell="M"
+                                class="nh-shell-item p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-rose-400/60 transition-all cursor-pointer">
+                                <div class="text-[9px] text-slate-400">M (n=3)</div>
+                                <div class="text-xs font-bold text-white">18</div>
+                            </button>
+                            <button type="button" data-nh-shell="N"
+                                class="nh-shell-item p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-rose-400/60 transition-all cursor-pointer">
+                                <div class="text-[9px] text-slate-400">N (n=4)</div>
+                                <div class="text-xs font-bold text-white">32</div>
+                            </button>
+                            <button type="button" data-nh-shell="O"
+                                class="nh-shell-item p-1.5 rounded-lg bg-indigo-950/65 border border-indigo-400/50 hover:border-indigo-300 transition-all cursor-pointer">
+                                <div class="text-[9px] text-indigo-300">O (5f¹⁴)</div>
+                                <div class="text-xs font-bold text-indigo-200">32</div>
+                            </button>
+                            <button type="button" data-nh-shell="P"
+                                class="nh-shell-item p-1.5 rounded-lg bg-cyan-950/65 border border-cyan-400/50 hover:border-cyan-300 transition-all cursor-pointer">
+                                <div class="text-[9px] text-cyan-300">P (6d¹⁰)</div>
+                                <div class="text-xs font-bold text-cyan-200">18</div>
+                            </button>
+                            <button type="button" data-nh-shell="Q"
+                                class="nh-shell-item p-1.5 rounded-lg bg-rose-950/85 border-2 border-rose-400 transition-all cursor-pointer">
+                                <div class="text-[9px] text-rose-300">Q (7s²7p¹)</div>
+                                <div class="text-xs font-bold text-rose-200">3</div>
+                            </button>
+                        </div>
+                        <div id="nh113ShellDetail" class="text-[11px] text-slate-300 font-sans pt-1 bg-slate-900/70 p-2.5 rounded-xl border border-slate-800/80">
+                            <strong class="text-rose-300 font-mono">Lớp Q (n=7 • 3 e⁻ — Phân lớp 7s² co rút &amp; 7p¹ spin-quỹ đạo):</strong> Cặp <span class="font-mono text-amber-300">7s²</span> co rút mạnh vào lõi hạt nhân, trong khi electron đơn lẻ <span class="font-mono text-rose-300">7p¹</span> nằm trên mức <span class="font-mono text-cyan-300">7p₁/₂</span> bị hạ thấp đáng kể do hiệu ứng tương đối tính, giúp <span class="font-mono text-white">Nh⁺</span> bền nổi bật.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LỊCH SỬ RIKEN, CÔNG NHẬN IUPAC & BIỂU ĐỒ PHỔ E_α / TIẾT DIỆN (#history) -->
+        <section id="history" class="scroll-mt-20 space-y-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Lịch sử tổng hợp tại RIKEN Nishina Center (2004, 2012) & IUPAC 2015/2016 -->
+                <div class="lg:col-span-6 rounded-3xl glass-card border border-slate-800 hover:border-rose-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-300">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-bold text-white">Hành Trình Tại RIKEN (2004–2012) &amp; Vinh Danh Nihon (2016)</h2>
+                                <p class="text-xs font-mono text-slate-400">Kosuke Morita • RIKEN Nishina Center • IUPAC 31/12/2015 &amp; 28/11/2016</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
+                            <p>
+                                Nhóm nghiên cứu của <strong class="text-white">Kosuke Morita</strong> tại <strong class="text-rose-300">Trung tâm RIKEN Nishina (Wako, Nhật Bản)</strong> đã sử dụng máy gia tốc tuyến tính <strong class="text-amber-300">RILAC</strong> bắn chùm ion <span class="font-mono text-cyan-300">⁷⁰Zn</span> vào bia <span class="font-mono text-white">²⁰⁹Bi</span> theo phản ứng hợp hạch lạnh <span class="font-mono text-rose-300">²⁰⁹Bi(⁷⁰Zn, n)²⁷⁸Nh</span>, ghi nhận chuỗi phân rã α đặc trưng đầu tiên vào <strong class="text-white">tháng 7 năm 2004</strong> (tiếp theo là sự kiện thứ hai năm 2005 và sự kiện thứ ba rõ nét vào <strong class="text-amber-300">tháng 8 năm 2012</strong>).
+                            </p>
+                            <p>
+                                Song song, các đồng vị nặng hơn như <strong class="text-cyan-300">²⁸⁶Nh</strong> được quan sát qua chuỗi phân rã α của <strong class="text-white">²⁹⁰Mc</strong> (từ <span class="font-mono text-amber-300">²⁴⁹Bk + ⁴⁸Ca</span>) và các khảo sát phản ứng <span class="font-mono text-slate-200">²⁴⁹Bk + ⁴⁸Ca</span>. Ngày <strong class="text-amber-300">31/12/2015</strong>, IUPAC/IUPAP trao quyền phát hiện nguyên tố 113 cho RIKEN, và ngày <strong class="text-rose-300">28/11/2016</strong> chính thức đặt tên <strong class="text-white">Nihonium (Nh)</strong> theo tiếng Nhật <em class="text-amber-300">Nihon</em>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3.5 rounded-2xl bg-rose-950/35 border border-rose-400/25 text-xs text-rose-200 flex items-center gap-2.5">
+                        <svg class="w-4 h-4 text-amber-300 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+                        </svg>
+                        <span><strong>Cột mốc châu Á:</strong> Nihonium là nguyên tố hóa học đầu tiên được phát hiện và đặt tên tại một quốc gia châu Á.</span>
+                    </div>
+                </div>
+
+                <!-- Bảng thông số hạt nhân & hóa học Nhóm 13 -->
+                <div class="lg:col-span-6 rounded-3xl glass-card border border-slate-800 hover:border-cyan-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-bold text-white">Thông Số Hạt Nhân &amp; Hóa Học Nhóm 13</h2>
+                                <p class="text-xs font-mono text-slate-400">Chu kỳ 7 • Khối p • [Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm">
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Số hiệu &amp; Khối lượng nguyên tử</span>
+                                <span class="font-mono font-bold text-rose-300">Z = 113 · [286] u (286Nh sống lâu nhất)</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Cấu hình electron &amp; 7 lớp vỏ</span>
+                                <span class="font-mono font-bold text-amber-300">[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹ (2,8,18,32,32,18,3)</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Nóng chảy &amp; Mật độ dự đoán</span>
+                                <span class="font-mono font-bold text-cyan-300">T_nc ~ 430 °C • ρ ~ 16 g/cm³</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Tiết diện hợp hạch lạnh ²⁰⁹Bi(⁷⁰Zn,n)²⁷⁸Nh</span>
+                                <span class="font-mono font-bold text-indigo-300">~0,02 – 0,08 pb (cỡ vài chục femtobarn)</span>
+                            </li>
+                            <li class="flex justify-between py-2">
+                                <span class="text-slate-400">Đồng vị tiêu biểu &amp; Chu kỳ bán rã</span>
+                                <span class="font-mono font-bold text-rose-300">²⁷⁸Nh (~1,4 ms) • ²⁸⁶Nh (~9,5 s)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-5 pt-3 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between font-mono">
+                        <span>Nhóm 13 (B, Al, Ga, In, Tl, Nh)</span>
+                        <span class="text-amber-300">Phổ E_α (6–12 MeV) &amp; σ (0,01–10 pb)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 tab tương tác & Biểu đồ phổ E_α (6–12 MeV) / Tiết diện (0,01–10 pb) -->
+            <div class="rounded-3xl glass-card border border-rose-500/30 p-6 sm:p-8 shadow-nh113-rose space-y-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-amber-300">4 Trạng thái / Đồng vị &amp; Biểu đồ phổ E_α (6–12 MeV) / Tiết diện σ (0,01–10 pb)</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            Cấu Hình 7p¹, Trạng Thái Oxy Hóa &amp; Phổ Phân Rã Alpha Của ²⁷⁸Nh / ²⁸⁶Nh
+                        </h3>
+                    </div>
+
+                    <div class="inline-flex flex-wrap rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start gap-1">
+                        <button type="button" id="btnNhTab0"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-rose-400 text-slate-950 transition-all cursor-pointer">
+                            Nh⁰ (7p¹)
+                        </button>
+                        <button type="button" id="btnNhTabIon"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer">
+                            Nh⁺ / Nh³⁺
+                        </button>
+                        <button type="button" id="btnNhTab278"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-cyan-300 hover:text-white transition-all cursor-pointer">
+                            ²⁷⁸Nh (RIKEN)
+                        </button>
+                        <button type="button" id="btnNhTab286"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-indigo-300 hover:text-white transition-all cursor-pointer">
+                            ²⁸⁶Nh (t₁/₂ ≈ 9,5 s)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Cột thông tin chi tiết tab đang chọn -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span id="nhStateSwatch" class="w-6 h-6 rounded-full bg-rose-400 shadow-[0_0_16px_rgba(244,63,94,0.85)] flex-shrink-0 transition-all"></span>
+                            <span id="nhStateBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/40 text-rose-200 font-mono text-xs font-bold">
+                                Nh⁰ ([Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹) • Kim loại Nhóm 13
+                            </span>
+                        </div>
+
+                        <h4 id="nhStateTitle" class="text-xl font-bold text-white">
+                            Nguyên Tử Trung Hòa Nh⁰ (5f¹⁴ 6d¹⁰ 7s² 7p¹) — Hiệu Ứng Tương Đối Tính Mạnh
+                        </h4>
+
+                        <p id="nhStateDesc" class="text-sm text-slate-300 leading-relaxed">
+                            Nguyên tử <strong class="text-rose-300">Nh⁰</strong> có một electron hóa trị ở phân lớp <strong class="font-mono text-amber-300">7p₁/₂</strong> bên ngoài cặp <strong class="font-mono text-cyan-300">7s²</strong> bị co rút tương đối tính sâu. Nhờ hiệu ứng spin-quỹ đạo lớn ở <span class="font-mono text-white">Z = 113</span>, mức <span class="font-mono text-rose-300">7p₁/₂</span> hạ thấp đáng kể so với <span class="font-mono text-cyan-300">7p₃/₂</span>, làm thay đổi mạnh tính chất kim loại so với Thali (<span class="font-mono text-slate-300">Tl</span>).
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-1.5 text-xs font-mono">
+                            <div class="text-slate-400">Thông số đặc trưng:</div>
+                            <div id="nhStateHighlight" class="text-rose-300 font-bold text-sm">Cấu hình [Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹ • T_nc ~ 430 °C (dự đoán)</div>
+                            <div id="nhStateNote" class="text-slate-400 font-sans pt-1">
+                                Khoảng cách năng lượng giữa 7p₁/₂ và 7p₃/₂ lên tới vài electron-volt ở vùng nguyên tố siêu nặng.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biểu đồ phổ E_α (6–12 MeV) & Tiết diện σ (0,01–10 pb) -->
+                    <div class="lg:col-span-7 rounded-2xl bg-slate-950 border border-slate-800 p-4 sm:p-5 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div id="nhChartHeaderTitle" class="text-xs font-mono font-bold text-white">
+                                    PHỔ NĂNG LƯỢNG PHÂN RÃ ALPHA E_α (6–12 MeV) &amp; TIẾT DIỆN σ (0,01–10 pb)
+                                </div>
+                                <div id="nhSpecHoverReadout" class="text-[11px] font-mono text-amber-300 mt-0.5">
+                                    Di chuột qua biểu đồ để xem đường gióng chữ thập, năng lượng E_α (MeV), tiết diện σ (pb) &amp; chú thích
+                                </div>
+                            </div>
+                            <span id="nhSpecModeTag" class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-400/35 text-rose-200 font-mono text-[11px] self-start sm:self-auto">
+                                E_α (6–12 MeV) &amp; σ (0,01–10 pb)
+                            </span>
+                        </div>
+                        <canvas id="nhSpectrumCanvas" class="w-full h-56 sm:h-64 block cursor-crosshair"></canvas>
+                        <div class="flex flex-wrap justify-between text-[11px] font-mono text-slate-400 pt-1">
+                            <span id="nhCurveLegend" class="text-rose-300 font-bold">● Đường liền: Phổ E_α đặc trưng (6–12 MeV) • Đường đứt: Đường bao tiết diện σ (0,01–10 pb)</span>
+                            <span class="text-cyan-300">● Di chuột trên biểu đồ để đọc giá trị chi tiết</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PHÒNG THÍ NGHIỆM KHOA HỌC HAI CHẾ ĐỘ (#lab) -->
+        <section id="lab" class="scroll-mt-20">
+            <div class="rounded-3xl bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-rose-950/35 glass-card border border-rose-500/35 p-6 sm:p-10 shadow-nh113-rose">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div class="max-w-3xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-950/90 border border-rose-400/40 text-rose-300 text-xs font-mono mb-2.5">
+                            <span>PHÒNG THÍ NGHIỆM KHOA HỌC NIHONIUM (Nh - 113)</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">
+                            Tổng Hợp Hạt Nhân &amp; Năng Lượng Chùm Tia (280–350 MeV) | Chuỗi Phân Rã α &amp; Nhóm 13
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-1.5">
+                            Chuyển đổi giữa <strong class="text-rose-300">Chế độ A: Tổng hợp hạt nhân &amp; Năng lượng chùm tia</strong> (thanh trượt năng lượng chùm ion <span class="font-mono text-white">280–350 MeV</span>, chọn kênh <span class="font-mono text-amber-300">²⁰⁹Bi + ⁷⁰Zn</span> hợp hạch lạnh tại RIKEN hoặc <span class="font-mono text-cyan-300">²⁴⁹Bk + ⁴⁸Ca / ²⁸⁷Mc</span>, tính năng lượng kích thích <span class="font-mono text-indigo-300">E*</span>, xác suất sống sót <span class="font-mono text-white">1n/xn</span>, tiết diện <span class="font-mono text-rose-300">pb</span> và số sự kiện ước tính/tuần) và <strong class="text-cyan-300">Chế độ B: Chuỗi phân rã α &amp; So sánh Nhóm 13</strong> (chọn chuỗi <span class="font-mono text-amber-300">²⁷⁸Nh → ²⁷⁴Rg → ²⁷⁰Mt → ²⁶⁶Bh → ²⁶²Db</span> hoặc <span class="font-mono text-cyan-300">²⁸⁶Nh → ²⁸²Rg → ²⁷⁸Mt → ²⁷⁴Bh → ²⁷⁰Db</span> cùng bảng so sánh <span class="font-mono text-white">B, Al, Ga, In, Tl, Nh</span>).
+                        </p>
+                    </div>
+
+                    <!-- Bộ chuyển đổi 2 chế độ phòng thí nghiệm -->
+                    <div class="inline-flex flex-wrap rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start gap-1">
+                        <button type="button" id="btnNhLabModeA"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-rose-400 text-slate-950 shadow-nh113-rose transition-all cursor-pointer">
+                            Chế độ A: Tổng hợp &amp; Chùm tia (280–350 MeV)
+                        </button>
+                        <button type="button" id="btnNhLabModeB"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-cyan-300 hover:text-white transition-all cursor-pointer">
+                            Chế độ B: Chuỗi phân rã α &amp; Nhóm 13
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 items-stretch">
+                    <!-- Cột điều khiển & số đọc trực tiếp -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+
+                        <!-- Bảng điều khiển Chế độ A: Tổng hợp hạt nhân & Năng lượng chùm tia -->
+                        <div id="nhSynthesisPanel" class="bg-slate-950/90 p-5 rounded-2xl border border-rose-500/30 space-y-4">
+                            <div>
+                                <label for="nhReactionSelect" class="block text-sm font-semibold text-white mb-1.5">Chọn kênh phản ứng / đường tạo Nihonium:</label>
+                                <select id="nhReactionSelect"
+                                    class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs sm:text-sm font-mono focus:outline-none focus:border-rose-400">
+                                    <option value="bi70zn">²⁰⁹Bi + ⁷⁰Zn → ²⁷⁸Nh + 1n (Hợp hạch lạnh RIKEN • ~348 MeV)</option>
+                                    <option value="bk48ca_287mc">²⁴⁹Bk + ⁴⁸Ca → ²⁹³Mc + 4n → ²⁸⁷Mc → α → ²⁸³Nh (Hợp hạch nóng • ~285 MeV)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1.5">
+                                    <label for="nhBeamSlider" class="text-sm font-semibold text-white">Năng lượng chùm ion (280 – 350 MeV):</label>
+                                    <span id="nhBeamValue" class="text-xl font-mono font-extrabold text-amber-300">348,0 MeV</span>
+                                </div>
+                                <input type="range" id="nhBeamSlider" min="280" max="350" step="0.5" value="348"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-cyan-400 via-amber-400 to-rose-500 accent-white">
+                            </div>
+
+                            <!-- Các nút mốc năng lượng nhanh -->
+                            <div class="grid grid-cols-3 gap-1.5 font-mono text-[11px]">
+                                <button type="button" data-nh-beam="285"
+                                    class="nh-beam-preset py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-cyan-950 border border-cyan-400/35 text-cyan-200 font-bold transition-all cursor-pointer">
+                                    285 MeV (²⁴⁹Bk+⁴⁸Ca)
+                                </button>
+                                <button type="button" data-nh-beam="348"
+                                    class="nh-beam-preset py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-rose-950 border border-rose-400/35 text-rose-200 font-bold transition-all cursor-pointer">
+                                    348 MeV (²⁰⁹Bi+⁷⁰Zn)
+                                </button>
+                                <button type="button" id="btnNhOptimalBeam"
+                                    class="py-1.5 px-2 rounded-lg bg-amber-950/80 hover:bg-amber-900 border border-amber-400/40 text-amber-200 font-bold transition-all cursor-pointer">
+                                    Đỉnh tối ưu
+                                </button>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-rose-950/25 border border-rose-400/25 text-xs text-slate-300 space-y-1.5 font-mono">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Năng lượng kích thích E*:</span>
+                                    <span id="nhExcitationReadout" class="text-amber-300 font-bold">~12,6 MeV (Kênh 1n)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Xác suất sống sót (1n/xn):</span>
+                                    <span id="nhSurvivalReadout" class="text-cyan-300 font-bold">~1,4 × 10⁻¹⁰ (1n)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Tiết diện phản ứng (σ):</span>
+                                    <span id="nhCrossSectionReadout" class="text-rose-300 font-bold">~0,055 pb (55 fb)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Sự kiện ước tính / tuần:</span>
+                                    <span id="nhWeeklyEventsReadout" class="text-emerald-300 font-bold">~0,35 sự kiện / tuần</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bảng điều khiển Chế độ B: Chuỗi phân rã α & So sánh Nhóm 13 -->
+                        <div id="nhDecayPanel" class="hidden bg-slate-950/90 p-5 rounded-2xl border border-cyan-500/35 space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-white mb-2">Chọn chuỗi phân rã alpha của Nihonium:</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-xs">
+                                    <button type="button" id="btnChain278"
+                                        class="p-2.5 rounded-xl bg-amber-400 text-slate-950 font-bold border border-amber-300 text-left transition-all cursor-pointer">
+                                        ²⁷⁸Nh → ²⁷⁴Rg → ²⁷⁰Mt → ²⁶⁶Bh → ²⁶²Db
+                                    </button>
+                                    <button type="button" id="btnChain286"
+                                        class="p-2.5 rounded-xl bg-slate-900 text-cyan-300 hover:text-white font-bold border border-slate-700 text-left transition-all cursor-pointer">
+                                        ²⁸⁶Nh → ²⁸²Rg → ²⁷⁸Mt → ²⁷⁴Bh → ²⁷⁰Db
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="nhChainSummaryBox" class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-xs space-y-1 font-mono">
+                                <div class="text-amber-300 font-bold">Chuỗi ²⁷⁸Nh (RIKEN 2004/2012): ²⁷⁸Nh (α, ~1,4 ms) → ²⁷⁴Rg (α, ~6,4 ms) → ²⁷⁰Mt (α, ~7,1 ms) → ²⁶⁶Bh (α, ~10 s) → ²⁶²Db</div>
+                                <div class="text-[11px] text-slate-300 font-sans pt-0.5">
+                                    Mỗi bước phát xạ hạt α (⁴He) làm giảm Z đi 2 và A đi 4, dẫn tới hạt nhân con Dubnium (Z = 105) có chu kỳ bán rã dài hơn đáng kể.
+                                </div>
+                            </div>
+
+                            <!-- Bảng so sánh Nhóm 13 (B, Al, Ga, In, Tl, Nh) -->
+                            <div class="overflow-x-auto rounded-xl border border-slate-800">
+                                <table class="w-full text-left font-mono text-[11px]">
+                                    <thead class="bg-slate-900 text-slate-300 border-b border-slate-800">
+                                        <tr>
+                                            <th class="py-1.5 px-2">Ng.tố</th>
+                                            <th class="py-1.5 px-2">Vỏ hóa trị</th>
+                                            <th class="py-1.5 px-2">Hóa trị</th>
+                                            <th class="py-1.5 px-2">Đặc trưng</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800/80 bg-slate-950/90 text-slate-300">
+                                        <tr>
+                                            <td class="py-1.5 px-2 font-bold text-slate-200">B (5)</td>
+                                            <td class="py-1.5 px-2">2s² 2p¹</td>
+                                            <td class="py-1.5 px-2">+3</td>
+                                            <td class="py-1.5 px-2 text-slate-400">Á kim</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-1.5 px-2 font-bold text-slate-200">Al (13)</td>
+                                            <td class="py-1.5 px-2">3s² 3p¹</td>
+                                            <td class="py-1.5 px-2">+3</td>
+                                            <td class="py-1.5 px-2 text-slate-400">Kim loại nhẹ</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-1.5 px-2 font-bold text-slate-200">Ga (31)</td>
+                                            <td class="py-1.5 px-2">4s² 4p¹</td>
+                                            <td class="py-1.5 px-2">+3 (+1)</td>
+                                            <td class="py-1.5 px-2 text-slate-400">T_nc 29,8 °C</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-1.5 px-2 font-bold text-slate-200">In (49)</td>
+                                            <td class="py-1.5 px-2">5s² 5p¹</td>
+                                            <td class="py-1.5 px-2">+3 (+1)</td>
+                                            <td class="py-1.5 px-2 text-slate-400">Kim loại mềm</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-1.5 px-2 font-bold text-amber-300">Tl (81)</td>
+                                            <td class="py-1.5 px-2">6s² 6p¹</td>
+                                            <td class="py-1.5 px-2 text-amber-300">+1, +3</td>
+                                            <td class="py-1.5 px-2 text-amber-300">Cặp 6s² trơ</td>
+                                        </tr>
+                                        <tr class="bg-rose-950/40">
+                                            <td class="py-1.5 px-2 font-extrabold text-rose-300">Nh (113)</td>
+                                            <td class="py-1.5 px-2 text-amber-300">7s² 7p¹</td>
+                                            <td class="py-1.5 px-2 text-rose-300 font-bold">+1 (7p₁/₂)</td>
+                                            <td class="py-1.5 px-2 text-cyan-300 font-bold">Tương đối tính mạnh</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Ghi chú tóm tắt chế độ -->
+                        <div id="nh113LabNoteCard" class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-rose-300">Hợp hạch lạnh tại RIKEN:</strong> Phản ứng <span class="font-mono text-amber-300">²⁰⁹Bi + ⁷⁰Zn → ²⁷⁸Nh + 1n</span> đòi hỏi cường độ chùm tia rất lớn và bộ tách GARIS độ truyền dẫn cao vì tiết diện tổng hợp chỉ ở mức vài chục femtobarn (~0,02–0,08 pb).
+                        </div>
+                    </div>
+
+                    <!-- Cột Canvas mô phỏng thời gian thực -->
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="relative flex-1 rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden min-h-[410px] sm:min-h-[460px]" id="nh113-lab-wrapper">
+                            <canvas id="nh113LabCanvas" class="w-full h-full block"></canvas>
+                            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap justify-between items-center gap-2 pointer-events-none bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 text-[11px] font-mono">
+                                <span id="nh113LabLeftTag" class="text-rose-300">CHẾ ĐỘ A: TỔNG HỢP &amp; CHÙM TIA (280–350 MeV)</span>
+                                <span id="nh113LabRightTag" class="text-amber-300">²⁰⁹Bi+⁷⁰Zn • ²⁴⁹Bk+⁴⁸Ca / ²⁸⁷Mc</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. BỐN THẺ ỨNG DỤNG & TẦM NHÌN NGHIÊN CỨU (#applications) & BÀI TRẮC NGHIỆM 3 CÂU HỎI (#quiz) -->
+        <section id="applications" class="scroll-mt-20 space-y-16">
+            <div class="space-y-8">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full nh-badge-grad shadow-nh113-rose"></span>
+                        4 Trụ Cột Nghiên Cứu &amp; Tầm Nhìn Khoa Học Của Nihonium (Nh - 113)
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Dù chỉ tạo ra từng nguyên tử đơn lẻ trong phòng thí nghiệm, Nihonium giữ vai trò then chốt trong vật lý hạt nhân siêu nặng, hóa học lượng tử tương đối tính và mạng lưới máy gia tốc quốc tế.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Thẻ 1: Vật lý hạt nhân siêu nặng -->
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-rose-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-300 mb-5">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="8"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Vật lý hạt nhân siêu nặng</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Khảo sát ranh giới ổn định của hạt nhân <span class="font-mono text-rose-300">Z = 113</span> khi số neutron tăng từ <span class="font-mono text-amber-300">N = 165</span> (²⁷⁸Nh) lên <span class="font-mono text-cyan-300">N = 173</span> (²⁸⁶Nh), kiểm chứng mô hình vỏ hạt nhân và đảo bền vững siêu nặng.
+                        </p>
+                    </div>
+
+                    <!-- Thẻ 2: Hiệu ứng tương đối tính & Spin-Orbit 7p -->
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-amber-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300 mb-5">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Hiệu ứng tương đối tính &amp; Spin-Orbit 7p</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Là nguyên tố khối p nặng ở chu kỳ 7, <span class="font-mono text-rose-300">Nh</span> bộc lộ sự tách mức <span class="font-mono text-amber-300">7p₁/₂ – 7p₃/₂</span> cực lớn và co rút lớp <span class="font-mono text-cyan-300">7s²</span>, giúp kiểm tra các tính toán hóa học lượng tử tương đối tính cho Nhóm 13.
+                        </p>
+                    </div>
+
+                    <!-- Thẻ 3: Chuỗi phân rã & Hạt nhân con -->
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-cyan-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300 mb-5">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Chuỗi phân rã &amp; Hạt nhân con</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Mỗi chuỗi phân rã α liên tiếp (<span class="font-mono text-amber-300">²⁷⁸Nh → ²⁷⁴Rg → ²⁷⁰Mt → ²⁶⁶Bh → ²⁶²Db</span>) tạo ra "vân tay" năng lượng và thời gian giúp nhận diện chắc chắn hạt nhân mẹ và nghiên cứu cấu trúc hạt nhân con.
+                        </p>
+                    </div>
+
+                    <!-- Thẻ 4: Hợp tác quốc tế & Máy gia tốc RIKEN -->
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-indigo-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-300 mb-5">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Hợp tác quốc tế &amp; Máy gia tốc RIKEN</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Thành công của <strong class="text-white">RIKEN Nishina Center</strong> (hệ gia tốc RILAC &amp; bộ tách GARIS) phối hợp cùng các phòng thí nghiệm quốc tế mở ra thế hệ thí nghiệm mới hướng tới các nguyên tố siêu nặng vượt <span class="font-mono text-cyan-300">Z = 118</span>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. BÀI TRẮC NGHIỆM 3 CÂU HỎI TƯƠNG TÁC (#quiz) -->
+            <div id="quiz" class="rounded-3xl glass-card border border-slate-800 p-6 sm:p-8 scroll-mt-20">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono text-rose-400 uppercase tracking-wider">Đánh giá kiến thức vật lý hạt nhân siêu nặng &amp; cấu trúc nguyên tử Nh - 113</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            Bài Trắc Nghiệm 3 Câu Hỏi Về Nihonium (Nh - 113)
+                        </h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono text-sm">
+                            Điểm: <span id="nh113QuizScore" class="text-rose-400 font-bold">0 / 3</span>
+                        </div>
+                        <button type="button" id="resetNh113QuizBtn"
+                            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 transition-colors cursor-pointer">
+                            Làm lại
+                        </button>
+                    </div>
+                </div>
+
+                <div id="nh113QuizContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-6">
+                    <!-- Câu hỏi được render bởi JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER KHOA HỌC NGẮN GỌN BẰNG TIẾNG VIỆT -->
+    <footer class="relative z-10 border-t border-slate-800/90 bg-slate-950 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-mono">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full nh-badge-grad animate-pulse"></span>
+                <span>Nh-113 · NIHONIUM (²⁸⁶Nh • t₁/₂ ≈ 9,5 s) • RIKEN NISHINA CENTER</span>
+            </div>
+            <div class="text-slate-500 text-center sm:text-right">
+                Z = 113 • [286] u • [Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹ • Nhóm 13, Chu kỳ 7 • IUPAC 2016
+            </div>
+        </div>
+    </footer>
+
+    <!-- MÃ JAVASCRIPT TƯƠNG TÁC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // =========================================================================
+            // 1. THẺ Ô NGUYÊN TỐ TUẦN HOÀN TƯƠNG TÁC Nh - 113
+            // Chế độ A: Siêu nặng 7p¹ & Nhóm 13
+            // Chế độ B: Tổng hợp ²⁰⁹Bi + ⁷⁰Zn & Chuỗi α
+            // =========================================================================
+            const nh113PeriodicTile = document.getElementById('nh113PeriodicTile');
+            const toggleNh113TileBtn = document.getElementById('toggleNh113TileBtn');
+            const toggleNh113TileLabel = document.getElementById('toggleNh113TileLabel');
+            const tileZ113 = document.getElementById('tileZ113');
+            const tileBadge113 = document.getElementById('tileBadge113');
+            const tileSymbol113 = document.getElementById('tileSymbol113');
+            const tileSub113 = document.getElementById('tileSub113');
+            const tileKey1Label = document.getElementById('tileKey1Label');
+            const tileKey1Val = document.getElementById('tileKey1Val');
+            const tileKey2Label = document.getElementById('tileKey2Label');
+            const tileKey2Val = document.getElementById('tileKey2Val');
+            const tileSummary113 = document.getElementById('tileSummary113');
+            let isNhModeA = true;
+
+            function toggleNh113TileMode() {
+                isNhModeA = !isNhModeA;
+                if (isNhModeA) {
+                    nh113PeriodicTile.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass-card border-2 border-rose-400/65 shadow-nh113-rose transition-all duration-500 hover:scale-[1.02]';
+                    tileZ113.className = 'font-mono text-4xl font-extrabold text-rose-300 transition-colors';
+                    tileBadge113.className = 'inline-block px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 font-mono text-[10px] border border-rose-400/40 transition-all';
+                    tileBadge113.textContent = 'Siêu nặng 7p¹ & Nhóm 13';
+                    tileSymbol113.className = 'text-8xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-rose-200 to-amber-300 drop-shadow-[0_0_20px_rgba(244,63,94,0.65)] transition-all duration-500';
+                    tileSub113.className = 'text-xs font-mono text-amber-300 mt-1';
+                    tileSub113.textContent = '[286] u • [Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹ • Khối p Nhóm 13';
+                    tileKey1Label.textContent = 'Hiệu ứng lượng tử:';
+                    tileKey1Val.textContent = 'Co rút 7s² & tách 7p₁/₂';
+                    tileKey2Label.textContent = 'Hóa trị tiêu biểu:';
+                    tileKey2Val.textContent = 'Nh⁺ (ổn định) / Nh³⁺';
+                    tileSummary113.textContent = 'Electron hóa trị đơn lẻ 7p¹ nằm trên lớp vỏ 7s² co rút tương đối tính mạnh, khiến trạng thái +1 (Nh⁺) trở nên nổi bật hơn trong Nhóm 13.';
+                    toggleNh113TileLabel.textContent = 'Đổi sang: Tổng hợp ²⁰⁹Bi + ⁷⁰Zn & Chuỗi α';
+                } else {
+                    nh113PeriodicTile.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass-card border-2 border-cyan-400/65 shadow-nh113-cyan transition-all duration-500 hover:scale-[1.02]';
+                    tileZ113.className = 'font-mono text-4xl font-extrabold text-cyan-300 transition-colors';
+                    tileBadge113.className = 'inline-block px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 font-mono text-[10px] border border-cyan-400/40 transition-all';
+                    tileBadge113.textContent = 'Tổng hợp ²⁰⁹Bi + ⁷⁰Zn & Chuỗi α';
+                    tileSymbol113.className = 'text-8xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-cyan-200 to-rose-300 drop-shadow-[0_0_20px_rgba(6,182,212,0.65)] transition-all duration-500';
+                    tileSub113.className = 'text-xs font-mono text-cyan-300 mt-1';
+                    tileSub113.textContent = 'RIKEN 2004/2012: ²⁰⁹Bi(⁷⁰Zn,n)²⁷⁸Nh • ²⁸⁶Nh (9,5 s)';
+                    tileKey1Label.textContent = 'Phản ứng RIKEN:';
+                    tileKey1Val.textContent = '²⁰⁹Bi + ⁷⁰Zn → ²⁷⁸Nh + 1n';
+                    tileKey2Label.textContent = 'Chuỗi phân rã:';
+                    tileKey2Val.textContent = 'Nh → Rg → Mt → Bh → Db';
+                    tileSummary113.textContent = 'Tổng hợp lạnh tại RIKEN Nishina Center (2004, xác nhận 2012) và đồng vị ²⁸⁶Nh (t₁/₂ ≈ 9,5 s) phân rã alpha nối tiếp qua Rg, Mt, Bh và Db.';
+                    toggleNh113TileLabel.textContent = 'Đổi sang: Siêu nặng 7p¹ & Nhóm 13';
+                }
+            }
+
+            toggleNh113TileBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleNh113TileMode();
+            });
+            nh113PeriodicTile.addEventListener('click', toggleNh113TileMode);
+            nh113PeriodicTile.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleNh113TileMode();
+                }
+            });
+
+
+            // =========================================================================
+            // 2. MÔ HÌNH NGUYÊN TỬ & HẠT NHÂN ²⁸⁶Nh TƯƠNG TÁC
+            // (113p + 173n, 7 lớp vỏ: K:2, L:8, M:18, N:32, O:32, P:18, Q:3)
+            // =========================================================================
+            const atomCanvas = document.getElementById('nh113AtomCanvas');
+            const aCtx = atomCanvas.getContext('2d');
+            const atomWrapper = document.getElementById('nh113-atom-wrapper');
+
+            const nh113AlphaGammaBtn = document.getElementById('nh113AlphaGammaBtn');
+            const nh113PlayPauseBtn = document.getElementById('nh113PlayPauseBtn');
+            const nh113SpeedSlider = document.getElementById('nh113SpeedSlider');
+            const nh113SpeedValue = document.getElementById('nh113SpeedValue');
+            const toggleNh113OrbitsBtn = document.getElementById('toggleNh113OrbitsBtn');
+            const toggleNh113OrbitsKnob = document.getElementById('toggleNh113OrbitsKnob');
+            const toggleNh1133DBtn = document.getElementById('toggleNh1133DBtn');
+            const toggleNh113RelEmphasisBtn = document.getElementById('toggleNh113RelEmphasisBtn');
+            const nh113PulseHud = document.getElementById('nh113PulseHud');
+            const nh113ShellDetail = document.getElementById('nh113ShellDetail');
+
+            let nh113AtomPlaying = true;
+            let nh113Speed = 1.0;
+            let showNh113Orbits = true;
+            let nh113Is3D = true;
+            let nhRelEmphasis = true;
+            let lastNh113AtomTs = 0;
+            let nh113SimTime = 0;
+            let activeNhShell = 'Q';
+            let gammaFlashTimer = 0;
+
+            // 7 lớp vỏ của Nihonium (Z = 113): K:2, L:8, M:18, N:32, O:32 (5f14), P:18 (6d10), Q:3 (7s2 7p1) => 113 electron
+            const nh113Shells = [
+                { name: 'K', count: 2,  radiusRatio: 0.14, speed: 2.65, tiltY: 0.44, angle: 0.20 },
+                { name: 'L', count: 8,  radiusRatio: 0.26, speed: 2.20, tiltY: 0.44, angle: -0.25 },
+                { name: 'M', count: 18, radiusRatio: 0.38, speed: 1.80, tiltY: 0.44, angle: 0.35 },
+                { name: 'N', count: 32, radiusRatio: 0.51, speed: 1.46, tiltY: 0.44, angle: -0.18 },
+                { name: 'O', count: 32, radiusRatio: 0.65, speed: 1.18, tiltY: 0.44, angle: 0.28 },
+                { name: 'P', count: 18, radiusRatio: 0.79, speed: 0.94, tiltY: 0.44, angle: -0.22 },
+                { name: 'Q', count: 3,  radiusRatio: 0.92, speed: 0.76, tiltY: 0.44, angle: 0.14 }
+            ];
+
+            const nhShellDetailMap = {
+                K: '<strong class="text-rose-300 font-mono">Lớp K (n=1 • 2 e⁻ — Phân lớp 1s²):</strong> Lớp vỏ nội cùng chịu lực hút Coulomb từ +113e, electron đạt vận tốc tương đối tính rất cao.',
+                L: '<strong class="text-rose-300 font-mono">Lớp L (n=2 • 8 e⁻ — Phân lớp 2s² 2p⁶):</strong> Lớp vỏ bão hòa 8 electron với sự tách mức spin-quỹ đạo rõ rệt giữa 2p₁/₂ và 2p₃/₂.',
+                M: '<strong class="text-rose-300 font-mono">Lớp M (n=3 • 18 e⁻ — Phân lớp 3s² 3p⁶ 3d¹⁰):</strong> Lớp vỏ bão hòa 18 electron góp phần chắn trường hạt nhân.',
+                N: '<strong class="text-rose-300 font-mono">Lớp N (n=4 • 32 e⁻ — Phân lớp 4s² 4p⁶ 4d¹⁰ 4f¹⁴):</strong> Lớp vỏ đầy đủ 32 electron bên trong nguyên tử siêu nặng.',
+                O: '<strong class="text-indigo-300 font-mono">Lớp O (n=5 • 32 e⁻ — Chứa phân lớp 5f¹⁴ bão hòa):</strong> Phân lớp <span class="font-mono text-indigo-300">5f¹⁴</span> chắn hạt nhân kém, kéo mạnh các lớp vỏ ngoài vào gần tâm.',
+                P: '<strong class="text-cyan-300 font-mono">Lớp P (n=6 • 18 e⁻ — Phân lớp 6s² 6p⁶ 6d¹⁰ bão hòa):</strong> Lớp <span class="font-mono text-cyan-300">6d¹⁰</span> đầy đủ 10 electron tạo nền tảng chắn điện tích cho lớp hóa trị chu kỳ 7.',
+                Q: '<strong class="text-amber-300 font-mono">Lớp Q (n=7 • 3 e⁻ — Phân lớp 7s² co rút &amp; 7p¹ spin-quỹ đạo):</strong> Cặp <span class="font-mono text-amber-300">7s²</span> co rút tương đối tính sâu, còn electron <span class="font-mono text-rose-300">7p¹</span> chiếm mức <span class="font-mono text-cyan-300">7p₁/₂</span> bị hạ năng lượng mạnh do tương tác spin-quỹ đạo, giúp <span class="font-mono text-white">Nh⁺</span> ổn định.'
+            };
+
+            function syncNhShellSelection() {
+                document.querySelectorAll('.nh-shell-item').forEach(btn => {
+                    const k = btn.getAttribute('data-nh-shell');
+                    const sel = k === activeNhShell;
+                    if (k === 'Q') {
+                        btn.className = sel
+                            ? 'nh-shell-item p-1.5 rounded-lg bg-rose-950/90 border-2 border-rose-300 transition-all cursor-pointer'
+                            : 'nh-shell-item p-1.5 rounded-lg bg-rose-950/85 border border-rose-400/60 hover:border-rose-300 transition-all cursor-pointer';
+                    } else if (k === 'P') {
+                        btn.className = sel
+                            ? 'nh-shell-item p-1.5 rounded-lg bg-cyan-950/90 border-2 border-cyan-300 transition-all cursor-pointer'
+                            : 'nh-shell-item p-1.5 rounded-lg bg-cyan-950/65 border border-cyan-400/50 hover:border-cyan-300 transition-all cursor-pointer';
+                    } else if (k === 'O') {
+                        btn.className = sel
+                            ? 'nh-shell-item p-1.5 rounded-lg bg-indigo-950/90 border-2 border-indigo-300 transition-all cursor-pointer'
+                            : 'nh-shell-item p-1.5 rounded-lg bg-indigo-950/65 border border-indigo-400/50 hover:border-indigo-300 transition-all cursor-pointer';
+                    } else {
+                        btn.className = sel
+                            ? 'nh-shell-item p-1.5 rounded-lg bg-slate-800 border-2 border-rose-400 transition-all cursor-pointer'
+                            : 'nh-shell-item p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-rose-400/60 transition-all cursor-pointer';
+                    }
+                });
+            }
+
+            document.querySelectorAll('.nh-shell-item').forEach(btn => {
+                const k = btn.getAttribute('data-nh-shell');
+                btn.addEventListener('click', () => {
+                    activeNhShell = k;
+                    syncNhShellSelection();
+                    if (nhShellDetailMap[k]) {
+                        nh113ShellDetail.innerHTML = nhShellDetailMap[k];
+                    }
+                });
+            });
+
+            // Hạt nhân Nh-286: 113 proton + 173 neutron = 286 nucleon
+            const nh113Nucleons = [];
+            const totalNh113Nucleons = 286;
+            for (let i = 0; i < totalNh113Nucleons; i++) {
+                const phi = Math.acos(1 - 2 * (i + 0.5) / totalNh113Nucleons);
+                const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+                const rLayer = Math.cbrt((i + 1) / totalNh113Nucleons);
+                nh113Nucleons.push({
+                    x: Math.sin(phi) * Math.cos(theta) * rLayer,
+                    y: Math.sin(phi) * Math.sin(theta) * rLayer,
+                    z: Math.cos(phi) * rLayer,
+                    isProton: i < 113,
+                    phase: i * 0.57
+                });
+            }
+            for (let i = nh113Nucleons.length - 1; i > 0; i--) {
+                const j = (i * 113 + 37) % (i + 1);
+                const tmp = nh113Nucleons[i].isProton;
+                nh113Nucleons[i].isProton = nh113Nucleons[j].isProton;
+                nh113Nucleons[j].isProton = tmp;
+            }
+
+            const alphaClusters = [];
+            const gammaPhotons = [];
+
+            function triggerNhAlphaGammaPulse() {
+                const dpr = window.devicePixelRatio || 1;
+                const width = atomCanvas.width / dpr;
+                const height = atomCanvas.height / dpr;
+                const cx = width / 2;
+                const cy = height / 2;
+
+                gammaFlashTimer = 1.0;
+
+                const alphaAngle = -Math.PI / 5 + (Math.random() - 0.5) * 0.5;
+                alphaClusters.push({
+                    x: cx,
+                    y: cy,
+                    vx: Math.cos(alphaAngle) * 185,
+                    vy: Math.sin(alphaAngle) * 185,
+                    spin: 0,
+                    life: 1.0
+                });
+
+                for (let g = 0; g < 14; g++) {
+                    const ang = (g / 14) * Math.PI * 2 + Math.random() * 0.18;
+                    gammaPhotons.push({
+                        x: cx + Math.cos(ang) * 24,
+                        y: cy + Math.sin(ang) * 24,
+                        vx: Math.cos(ang) * 235,
+                        vy: Math.sin(ang) * 235,
+                        angle: ang,
+                        phase: g * 0.5,
+                        life: 1.0
+                    });
+                }
+
+                nh113PulseHud.textContent = 'PHÁT XUNG ALPHA ⁴He²⁺ (2p + 2n) & PHOTON γ • PHÂN RÃ ²⁸⁶Nh → ²⁸²Rg';
+            }
+
+            nh113AlphaGammaBtn.addEventListener('click', triggerNhAlphaGammaPulse);
+
+            function resizeNh113AtomCanvas() {
+                const rect = atomWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                atomCanvas.width = rect.width * dpr;
+                atomCanvas.height = rect.height * dpr;
+                aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeNh113AtomCanvas);
+            resizeNh113AtomCanvas();
+
+            nh113PlayPauseBtn.addEventListener('click', () => {
+                nh113AtomPlaying = !nh113AtomPlaying;
+                nh113PlayPauseBtn.textContent = nh113AtomPlaying ? 'Tạm dừng' : 'Tiếp tục';
+            });
+
+            nh113SpeedSlider.addEventListener('input', (e) => {
+                nh113Speed = parseFloat(e.target.value);
+                nh113SpeedValue.textContent = nh113Speed.toFixed(1) + 'x';
+            });
+
+            toggleNh113OrbitsBtn.addEventListener('click', () => {
+                showNh113Orbits = !showNh113Orbits;
+                toggleNh113OrbitsBtn.setAttribute('aria-pressed', showNh113Orbits);
+                toggleNh113OrbitsBtn.classList.toggle('bg-rose-500', showNh113Orbits);
+                toggleNh113OrbitsBtn.classList.toggle('bg-slate-700', !showNh113Orbits);
+                toggleNh113OrbitsKnob.classList.toggle('translate-x-5', showNh113Orbits);
+                toggleNh113OrbitsKnob.classList.toggle('translate-x-0', !showNh113Orbits);
+            });
+
+            toggleNh1133DBtn.addEventListener('click', () => {
+                nh113Is3D = !nh113Is3D;
+                toggleNh1133DBtn.textContent = nh113Is3D ? 'Phép chiếu: 3D' : 'Phép chiếu: 2D';
+            });
+
+            toggleNh113RelEmphasisBtn.addEventListener('click', () => {
+                nhRelEmphasis = !nhRelEmphasis;
+                toggleNh113RelEmphasisBtn.textContent = nhRelEmphasis ? '7p¹ vs 7s²: Bật' : '7p¹ vs 7s²: Tắt';
+            });
+
+            function renderNh113Atom(timestamp) {
+                if (!lastNh113AtomTs) lastNh113AtomTs = timestamp;
+                const dt = Math.min(0.05, (timestamp - lastNh113AtomTs) / 1000);
+                lastNh113AtomTs = timestamp;
+                if (nh113AtomPlaying) {
+                    nh113SimTime += dt * nh113Speed;
+                }
+                if (gammaFlashTimer > 0) {
+                    gammaFlashTimer = Math.max(0, gammaFlashTimer - dt * 1.4);
+                }
+
+                const dpr = window.devicePixelRatio || 1;
+                const width = atomCanvas.width / dpr;
+                const height = atomCanvas.height / dpr;
+                const cx = width / 2;
+                const cy = height / 2;
+                const maxR = Math.min(width, height) * 0.46;
+
+                aCtx.clearRect(0, 0, width, height);
+
+                const aura = aCtx.createRadialGradient(cx, cy, 8, cx, cy, maxR * 0.96);
+                aura.addColorStop(0, `rgba(244, 63, 94, ${0.18 + gammaFlashTimer * 0.28})`);
+                aura.addColorStop(0.55, `rgba(245, 158, 11, ${0.12 + gammaFlashTimer * 0.18})`);
+                aura.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                aCtx.fillStyle = aura;
+                aCtx.fillRect(0, 0, width, height);
+
+                if (gammaFlashTimer > 0) {
+                    const shockR = (1 - gammaFlashTimer) * maxR * 0.95;
+                    aCtx.beginPath();
+                    aCtx.arc(cx, cy, shockR, 0, Math.PI * 2);
+                    aCtx.strokeStyle = `rgba(245, 158, 11, ${gammaFlashTimer * 0.78})`;
+                    aCtx.lineWidth = 2.5;
+                    aCtx.stroke();
+                }
+
+                for (let i = gammaPhotons.length - 1; i >= 0; i--) {
+                    const w = gammaPhotons[i];
+                    if (nh113AtomPlaying) {
+                        w.x += w.vx * dt;
+                        w.y += w.vy * dt;
+                        w.life -= dt * 0.85;
+                        w.phase += dt * 30;
+                    }
+                    if (w.life <= 0) {
+                        gammaPhotons.splice(i, 1);
+                        continue;
+                    }
+
+                    aCtx.save();
+                    aCtx.translate(w.x, w.y);
+                    aCtx.rotate(w.angle);
+                    aCtx.beginPath();
+                    for (let wx = -14; wx <= 14; wx += 2) {
+                        const wy = Math.sin(wx * 0.58 - w.phase) * 3.8;
+                        if (wx === -14) aCtx.moveTo(wx, wy);
+                        else aCtx.lineTo(wx, wy);
+                    }
+                    aCtx.strokeStyle = `rgba(245, 158, 11, ${w.life})`;
+                    aCtx.lineWidth = 2;
+                    aCtx.shadowBlur = 10;
+                    aCtx.shadowColor = '#f59e0b';
+                    aCtx.stroke();
+                    aCtx.restore();
+                }
+
+                const drawList = [];
+
+                nh113Shells.forEach((shell, sIdx) => {
+                    const r = maxR * shell.radiusRatio;
+                    const tiltY = nh113Is3D ? shell.tiltY : 1.0;
+                    const rot = nh113Is3D ? shell.angle : 0;
+                    const isSelectedShell = shell.name === activeNhShell;
+
+                    if (showNh113Orbits) {
+                        aCtx.save();
+                        aCtx.translate(cx, cy);
+                        aCtx.rotate(rot);
+                        aCtx.scale(1, tiltY);
+                        aCtx.beginPath();
+                        aCtx.arc(0, 0, r, 0, Math.PI * 2);
+                        if (isSelectedShell) {
+                            aCtx.strokeStyle = 'rgba(244, 63, 94, 0.88)';
+                            aCtx.lineWidth = 2.4;
+                        } else if (sIdx === 6) {
+                            aCtx.strokeStyle = nhRelEmphasis ? 'rgba(245, 158, 11, 0.55)' : 'rgba(148, 163, 184, 0.25)';
+                            aCtx.lineWidth = nhRelEmphasis ? 1.6 : 1.1;
+                        } else if (sIdx === 5) {
+                            aCtx.strokeStyle = 'rgba(6, 182, 212, 0.42)';
+                            aCtx.lineWidth = 1.4;
+                        } else if (sIdx === 4) {
+                            aCtx.strokeStyle = 'rgba(99, 102, 241, 0.34)';
+                            aCtx.lineWidth = 1.3;
+                        } else {
+                            aCtx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+                            aCtx.lineWidth = 1;
+                        }
+                        aCtx.stroke();
+                        aCtx.restore();
+                    }
+
+                    const dir = sIdx % 2 === 0 ? 1 : -1;
+                    for (let e = 0; e < shell.count; e++) {
+                        const baseAngle = (e / shell.count) * Math.PI * 2;
+                        const theta = baseAngle + nh113SimTime * shell.speed * dir;
+
+                        const lx = Math.cos(theta) * r;
+                        const ly = Math.sin(theta) * r * tiltY;
+                        const rx = lx * Math.cos(rot) - ly * Math.sin(rot);
+                        const ry = lx * Math.sin(rot) + ly * Math.cos(rot);
+                        const zDepth = nh113Is3D ? Math.sin(theta) * r : 4;
+
+                        // Trên lớp Q (3 electron): e === 0 là 7p¹ (đỏ hồng/hổ phách), e === 1,2 là 7s² (vàng hổ phách)
+                        const isQ7p1 = sIdx === 6 && e === 0;
+                        const isQ7s2 = sIdx === 6 && e > 0;
+                        const isP6d = sIdx === 5 && e < 10;
+                        const isO5f = sIdx === 4 && e < 14;
+
+                        drawList.push({
+                            type: 'electron',
+                            x: cx + rx,
+                            y: cy + ry,
+                            z: zDepth,
+                            isQ7p1,
+                            isQ7s2,
+                            isP6d,
+                            isO5f,
+                            isSelectedShell
+                        });
+                    }
+                });
+
+                const vibAmp = nh113AtomPlaying ? 1.2 : 0;
+                const nVibX = Math.sin(timestamp * 0.026) * vibAmp;
+                const nVibY = Math.cos(timestamp * 0.031) * vibAmp;
+                drawList.push({
+                    type: 'nucleus',
+                    x: cx + nVibX,
+                    y: cy + nVibY,
+                    z: 0,
+                    radius: Math.max(16, maxR * 0.098)
+                });
+
+                drawList.sort((a, b) => a.z - b.z);
+
+                drawList.forEach(item => {
+                    if (item.type === 'nucleus') {
+                        const nGlow = aCtx.createRadialGradient(item.x, item.y, 2, item.x, item.y, item.radius * 2.2);
+                        nGlow.addColorStop(0, 'rgba(244, 63, 94, 0.55)');
+                        nGlow.addColorStop(0.55, 'rgba(245, 158, 11, 0.24)');
+                        nGlow.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                        aCtx.fillStyle = nGlow;
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, item.radius * 2.2, 0, Math.PI * 2);
+                        aCtx.fill();
+
+                        const rotNuc = nh113SimTime * 0.55;
+                        const sortedNuc = nh113Nucleons.map(n => {
+                            const nx = n.x * Math.cos(rotNuc) - n.z * Math.sin(rotNuc);
+                            const nz = n.x * Math.sin(rotNuc) + n.z * Math.cos(rotNuc);
+                            return { ...n, rx: nx, rz: nz };
+                        }).sort((a, b) => a.rz - b.rz);
+
+                        sortedNuc.forEach(n => {
+                            const jx = Math.sin(timestamp * 0.021 + n.phase) * (vibAmp * 0.45);
+                            const jy = Math.cos(timestamp * 0.024 + n.phase) * (vibAmp * 0.45);
+                            const px = item.x + n.rx * item.radius + jx;
+                            const py = item.y + n.y * item.radius + jy;
+                            const pSize = Math.max(1.9, item.radius * 0.18);
+
+                            aCtx.beginPath();
+                            aCtx.arc(px, py, pSize, 0, Math.PI * 2);
+                            if (n.isProton) {
+                                aCtx.fillStyle = n.rz > 0 ? '#fb7185' : '#e11d48';
+                            } else {
+                                aCtx.fillStyle = n.rz > 0 ? '#e2e8f0' : '#64748b';
+                            }
+                            aCtx.fill();
+                        });
+                    } else {
+                        const scale = nh113Is3D ? (1 + (item.z / maxR) * 0.20) : 1;
+                        const valActive = nhRelEmphasis && (item.isQ7p1 || item.isQ7s2);
+                        const highlight = valActive || item.isP6d || item.isO5f || item.isSelectedShell;
+                        const eRad = Math.max(2.1, (item.isQ7p1 ? 5.2 : (item.isQ7s2 ? 4.4 : (highlight ? 3.5 : 2.6))) * scale);
+
+                        if (item.isQ7p1 && nhRelEmphasis) {
+                            aCtx.shadowBlur = 20;
+                            aCtx.shadowColor = '#f43f5e';
+                            aCtx.fillStyle = '#fecdd3';
+                        } else if (item.isQ7s2 && nhRelEmphasis) {
+                            aCtx.shadowBlur = 16;
+                            aCtx.shadowColor = '#f59e0b';
+                            aCtx.fillStyle = '#fde68a';
+                        } else if (item.isP6d) {
+                            aCtx.shadowBlur = 11;
+                            aCtx.shadowColor = '#06b6d4';
+                            aCtx.fillStyle = '#a5f3fc';
+                        } else if (item.isO5f) {
+                            aCtx.shadowBlur = 9;
+                            aCtx.shadowColor = '#6366f1';
+                            aCtx.fillStyle = '#c7d2fe';
+                        } else if (item.isSelectedShell) {
+                            aCtx.shadowBlur = 8;
+                            aCtx.shadowColor = '#fb7185';
+                            aCtx.fillStyle = '#ffe4e6';
+                        } else {
+                            aCtx.shadowBlur = 4;
+                            aCtx.shadowColor = '#cbd5e1';
+                            aCtx.fillStyle = '#e2e8f0';
+                        }
+
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, eRad, 0, Math.PI * 2);
+                        aCtx.fill();
+                        aCtx.shadowBlur = 0;
+                    }
+                });
+
+                for (let i = alphaClusters.length - 1; i >= 0; i--) {
+                    const al = alphaClusters[i];
+                    if (nh113AtomPlaying) {
+                        al.x += al.vx * dt;
+                        al.y += al.vy * dt;
+                        al.spin += dt * 7.5;
+                        al.life -= dt * 0.55;
+                    }
+                    if (al.life <= 0) {
+                        alphaClusters.splice(i, 1);
+                        continue;
+                    }
+
+                    aCtx.save();
+                    aCtx.globalAlpha = Math.min(1, al.life * 1.3);
+                    const offsets = [
+                        { dx: -4.5, dy: -4.5, p: true },
+                        { dx: 4.5, dy: 4.5, p: true },
+                        { dx: 4.5, dy: -4.5, p: false },
+                        { dx: -4.5, dy: 4.5, p: false }
+                    ];
+                    offsets.forEach(o => {
+                        const rx = o.dx * Math.cos(al.spin) - o.dy * Math.sin(al.spin);
+                        const ry = o.dx * Math.sin(al.spin) + o.dy * Math.cos(al.spin);
+                        aCtx.beginPath();
+                        aCtx.arc(al.x + rx, al.y + ry, 4.2, 0, Math.PI * 2);
+                        aCtx.fillStyle = o.p ? '#fb7185' : '#f8fafc';
+                        aCtx.fill();
+                    });
+
+                    aCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    aCtx.fillStyle = '#fde68a';
+                    aCtx.fillText('α (⁴He²⁺)', al.x + 12, al.y - 6);
+                    aCtx.restore();
+                }
+
+                requestAnimationFrame(renderNh113Atom);
+            }
+            requestAnimationFrame(renderNh113Atom);
+
+
+            // =========================================================================
+            // 3. 4 TAB TRẠNG THÁI / ĐỒNG VỊ & BIỂU ĐỒ PHỔ E_α (6–12 MeV) / TIẾT DIỆN σ (0,01–10 pb)
+            // =========================================================================
+            const btnNhTab0 = document.getElementById('btnNhTab0');
+            const btnNhTabIon = document.getElementById('btnNhTabIon');
+            const btnNhTab278 = document.getElementById('btnNhTab278');
+            const btnNhTab286 = document.getElementById('btnNhTab286');
+
+            const nhStateSwatch = document.getElementById('nhStateSwatch');
+            const nhStateBadge = document.getElementById('nhStateBadge');
+            const nhStateTitle = document.getElementById('nhStateTitle');
+            const nhStateDesc = document.getElementById('nhStateDesc');
+            const nhStateHighlight = document.getElementById('nhStateHighlight');
+            const nhStateNote = document.getElementById('nhStateNote');
+            const nhChartHeaderTitle = document.getElementById('nhChartHeaderTitle');
+            const nhSpecHoverReadout = document.getElementById('nhSpecHoverReadout');
+            const nhSpecModeTag = document.getElementById('nhSpecModeTag');
+            const nhCurveLegend = document.getElementById('nhCurveLegend');
+            const nhSpecCanvas = document.getElementById('nhSpectrumCanvas');
+            const sCtx = nhSpecCanvas.getContext('2d');
+
+            let activeNhTab = 'nh0'; // 'nh0' | 'ion' | 'nh278' | 'nh286'
+            let nhHoverRatio = 0.65;
+
+            function selectNhTab(mode) {
+                activeNhTab = mode;
+
+                btnNhTab0.className = mode === 'nh0'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-rose-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-rose-300 hover:text-white transition-all cursor-pointer';
+
+                btnNhTabIon.className = mode === 'ion'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-amber-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer';
+
+                btnNhTab278.className = mode === 'nh278'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-cyan-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-cyan-300 hover:text-white transition-all cursor-pointer';
+
+                btnNhTab286.className = mode === 'nh286'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-indigo-500 text-white transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-indigo-300 hover:text-white transition-all cursor-pointer';
+
+                if (mode === 'nh0') {
+                    nhStateSwatch.className = 'w-6 h-6 rounded-full bg-rose-400 shadow-[0_0_16px_rgba(244,63,94,0.85)] flex-shrink-0 transition-all';
+                    nhStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/40 text-rose-200 font-mono text-xs font-bold';
+                    nhStateBadge.textContent = 'Nh⁰ ([Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹) • Kim loại Nhóm 13';
+                    nhStateTitle.textContent = 'Nguyên Tử Trung Hòa Nh⁰ (5f¹⁴ 6d¹⁰ 7s² 7p¹) — Hiệu Ứng Tương Đối Tính Mạnh';
+                    nhStateDesc.innerHTML = 'Nguyên tử <strong class="text-rose-300">Nh⁰</strong> có một electron hóa trị ở phân lớp <strong class="font-mono text-amber-300">7p₁/₂</strong> bên ngoài cặp <strong class="font-mono text-cyan-300">7s²</strong> bị co rút tương đối tính sâu. Nhờ hiệu ứng spin-quỹ đạo lớn ở <span class="font-mono text-white">Z = 113</span>, mức <span class="font-mono text-rose-300">7p₁/₂</span> hạ thấp đáng kể so với <span class="font-mono text-cyan-300">7p₃/₂</span>, làm thay đổi mạnh tính chất kim loại so với Thali (<span class="font-mono text-slate-300">Tl</span>).';
+                    nhStateHighlight.textContent = 'Cấu hình [Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹ • T_nc ~ 430 °C (dự đoán)';
+                    nhStateNote.textContent = 'Khoảng cách năng lượng giữa 7p₁/₂ và 7p₃/₂ lên tới vài electron-volt ở vùng nguyên tố siêu nặng.';
+                    nhChartHeaderTitle.textContent = 'PHỔ E_α (6–12 MeV) & ĐƯỜNG BAO TIẾT DIỆN σ (0,01–10 pb)';
+                    nhSpecModeTag.textContent = 'E_α (6–12 MeV) & σ (0,01–10 pb)';
+                    nhCurveLegend.textContent = '● Đường liền: Phổ E_α đặc trưng (6–12 MeV) • Đường đứt: Đường bao tiết diện σ (0,01–10 pb)';
+                    nhCurveLegend.className = 'text-rose-300 font-bold';
+                    nhHoverRatio = 0.65;
+                } else if (mode === 'ion') {
+                    nhStateSwatch.className = 'w-6 h-6 rounded-full bg-amber-400 shadow-[0_0_16px_rgba(245,158,11,0.85)] flex-shrink-0 transition-all';
+                    nhStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-200 font-mono text-xs font-bold';
+                    nhStateBadge.textContent = 'Nh⁺ (7s²) / Nh³⁺ • Hóa trị Nhóm 13';
+                    nhStateTitle.textContent = 'Trạng Thái Oxy Hóa Dự Đoán Nh⁺ (Bền) & Nh³⁺';
+                    nhStateDesc.innerHTML = 'Do electron <strong class="font-mono text-rose-300">7p₁/₂</strong> liên kết yếu hơn cặp <strong class="font-mono text-amber-300">7s²</strong> đã co rút sâu, trạng thái <strong class="text-amber-300">Nh⁺</strong> được dự đoán bền hơn đáng kể so với <strong class="text-cyan-300">Nh³⁺</strong>, mở rộng xu hướng cặp electron trơ của Nhóm 13.';
+                    nhStateHighlight.textContent = 'Trạng thái +1 (Nh⁺) ưu thế • Hợp chất dự đoán: NhF, NhCl';
+                    nhStateNote.textContent = 'Sự tách năng lượng giữa 7p₁/₂ và 7s² chi phối tính acid–base của các hợp chất dự đoán.';
+                    nhChartHeaderTitle.textContent = 'PHÂN BỐ NĂNG LƯỢNG QUY ĐỔI (6–12 MeV) & MỨC TIẾT DIỆN σ (0,01–10 pb)';
+                    nhSpecModeTag.textContent = 'Trạng thái Nh⁺ / Nh³⁺';
+                    nhCurveLegend.textContent = '● Đường liền: Mật độ trạng thái quy đổi (6–12 MeV) • Đường đứt: Mức tiết diện σ (0,01–10 pb)';
+                    nhCurveLegend.className = 'text-amber-300 font-bold';
+                    nhHoverRatio = 0.42;
+                } else if (mode === 'nh278') {
+                    nhStateSwatch.className = 'w-6 h-6 rounded-full bg-cyan-400 shadow-[0_0_16px_rgba(6,182,212,0.85)] flex-shrink-0 transition-all';
+                    nhStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 font-mono text-xs font-bold';
+                    nhStateBadge.textContent = '²⁷⁸Nh (RIKEN 2004/2012) • t₁/₂ ≈ 1,4 ms';
+                    nhStateTitle.textContent = 'Đồng Vị ²⁷⁸Nh — Dấu Ấn Phát Hiện Của RIKEN Qua ²⁰⁹Bi(⁷⁰Zn, n)';
+                    nhStateDesc.innerHTML = 'Đồng vị <strong class="text-cyan-300">²⁷⁸Nh</strong> (113 proton, 165 neutron) được tạo ra qua phản ứng hợp hạch lạnh <strong class="font-mono text-amber-300">²⁰⁹Bi + ⁷⁰Zn → ²⁷⁸Nh + 1n</strong> với chu kỳ bán rã <span class="font-mono text-rose-300">t₁/₂ ≈ 1,4 ms</span>, phát hạt alpha năng lượng cao quanh <span class="font-mono text-white">E_α ≈ 11,68 MeV</span> và tiết diện cực nhỏ (~0,02–0,08 pb).';
+                    nhStateHighlight.textContent = 'E_α ≈ 11,68 MeV • t₁/₂ ≈ 1,4 ms • σ ≈ 0,02 – 0,08 pb';
+                    nhStateNote.textContent = 'Chuỗi ²⁷⁸Nh phân rã α liên tiếp qua ²⁷⁴Rg → ²⁷⁰Mt → ²⁶⁶Bh → ²⁶²Db.';
+                    nhChartHeaderTitle.textContent = 'PHỔ PHÁT XẠ ALPHA CỦA ²⁷⁸Nh (~11,68 MeV) & TIẾT DIỆN σ (0,01–10 pb)';
+                    nhSpecModeTag.textContent = 'Phổ E_α ²⁷⁸Nh (6–12 MeV)';
+                    nhCurveLegend.textContent = '● Đường liền: Đỉnh E_α của ²⁷⁸Nh (~11,68 MeV) • Đường đứt: Đường bao σ (0,01–10 pb)';
+                    nhCurveLegend.className = 'text-cyan-300 font-bold';
+                    nhHoverRatio = 0.945;
+                } else {
+                    nhStateSwatch.className = 'w-6 h-6 rounded-full bg-indigo-400 shadow-[0_0_16px_rgba(99,102,241,0.85)] flex-shrink-0 transition-all';
+                    nhStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/40 text-indigo-200 font-mono text-xs font-bold';
+                    nhStateBadge.textContent = '²⁸⁶Nh (N = 173) • t₁/₂ ≈ 9,5 s • Phân rã α';
+                    nhStateTitle.textContent = 'Đồng Vị ²⁸⁶Nh — Đồng Vị Sống Lâu Nhất Đã Biết Của Nihonium';
+                    nhStateDesc.innerHTML = 'Với <span class="font-mono text-white">173 neutron</span> gần vùng đảo bền vững siêu nặng, <strong class="text-indigo-300">²⁸⁶Nh</strong> có chu kỳ bán rã dài nhất trong các đồng vị Nihonium đã biết (<span class="font-mono text-amber-300">t₁/₂ ≈ 9,5 s</span>), phân rã chủ yếu bằng phát xạ hạt α (<span class="font-mono text-rose-300">E_α ≈ 8,63 MeV</span>) mở đường cho các khảo sát hóa học nguyên tử siêu nặng.';
+                    nhStateHighlight.textContent = 'E_α ≈ 8,63 MeV • t₁/₂ ≈ 9,5 s • Phân rã α';
+                    nhStateNote.textContent = '²⁸⁶Nh tạo thành chuỗi α qua ²⁸²Rg → ²⁷⁸Mt → ²⁷⁴Bh → ²⁷⁰Db.';
+                    nhChartHeaderTitle.textContent = 'PHỔ PHÁT XẠ ALPHA CỦA ²⁸⁶Nh (~8,63 MeV) & TIẾT DIỆN σ (0,01–10 pb)';
+                    nhSpecModeTag.textContent = 'Phổ E_α ²⁸⁶Nh (6–12 MeV)';
+                    nhCurveLegend.textContent = '● Đường liền: Đỉnh E_α của ²⁸⁶Nh (~8,63 MeV) • Đường đứt: Đường bao σ (0,01–10 pb)';
+                    nhCurveLegend.className = 'text-indigo-300 font-bold';
+                    nhHoverRatio = 0.438;
+                }
+                drawNhSpectrumChart();
+            }
+
+            btnNhTab0.addEventListener('click', () => selectNhTab('nh0'));
+            btnNhTabIon.addEventListener('click', () => selectNhTab('ion'));
+            btnNhTab278.addEventListener('click', () => selectNhTab('nh278'));
+            btnNhTab286.addEventListener('click', () => selectNhTab('nh286'));
+
+            // Trục hoành: E_α từ 6,0 MeV (r=0) đến 12,0 MeV (r=1)
+            // Đường bao tiết diện σ (pb) từ 0,01 pb đến 10 pb (thang logarit)
+            function getNhChartValueAtRatio(r) {
+                const mev = 6.0 + r * 6.0;
+                // Đường bao tiết diện σ (pb) biến thiên qua dải năng lượng (0,02 pb ở vùng 1n lạnh đến ~3,5 pb ở vùng nóng)
+                const sigmaPb = Math.min(10, Math.max(0.01, 0.045 + 1.8 * Math.exp(-Math.pow((mev - 8.8) / 1.1, 2)) + 0.12 * Math.exp(-Math.pow((mev - 11.65) / 0.35, 2))));
+                const sigmaNorm = (Math.log10(sigmaPb) - Math.log10(0.01)) / (Math.log10(10) - Math.log10(0.01));
+
+                let alphaInt = 0.06;
+                if (activeNhTab === 'nh0') {
+                    alphaInt = Math.min(1, 0.08 + 0.85 * Math.exp(-Math.pow((mev - 8.63) / 0.25, 2)) + 0.65 * Math.exp(-Math.pow((mev - 11.68) / 0.18, 2)));
+                } else if (activeNhTab === 'ion') {
+                    alphaInt = Math.min(1, 0.10 + 0.72 * Math.exp(-Math.pow((mev - 8.50) / 0.45, 2)) + 0.50 * Math.exp(-Math.pow((mev - 10.20) / 0.40, 2)));
+                } else if (activeNhTab === 'nh278') {
+                    alphaInt = Math.min(1, 0.06 + 0.92 * Math.exp(-Math.pow((mev - 11.68) / 0.14, 2)));
+                } else {
+                    alphaInt = Math.min(1, 0.07 + 0.90 * Math.exp(-Math.pow((mev - 8.63) / 0.16, 2)));
+                }
+
+                return { mev, alphaInt, sigmaPb, sigmaNorm: Math.min(1, Math.max(0, sigmaNorm)) };
+            }
+
+            function drawNhSpectrumChart() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = nhSpecCanvas.getBoundingClientRect();
+                const width = rect.width || nhSpecCanvas.parentElement.clientWidth - 32;
+                const height = rect.height || 240;
+                nhSpecCanvas.width = width * dpr;
+                nhSpecCanvas.height = height * dpr;
+                sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                sCtx.clearRect(0, 0, width, height);
+
+                const padL = 42;
+                const padR = 16;
+                const padT = 18;
+                const padB = 34;
+                const plotW = Math.max(40, width - padL - padR);
+                const plotH = Math.max(40, height - padT - padB);
+
+                // Trục tung (Cường độ phân rã %)
+                sCtx.font = '9px "JetBrains Mono", monospace';
+                sCtx.textAlign = 'right';
+                [100, 75, 50, 25, 0].forEach(pct => {
+                    const y = padT + (1 - pct / 100) * plotH;
+                    sCtx.fillStyle = '#94a3b8';
+                    sCtx.fillText(`${pct}%`, padL - 6, y + 3);
+                    sCtx.beginPath();
+                    sCtx.moveTo(padL, y);
+                    sCtx.lineTo(padL + plotW, y);
+                    sCtx.strokeStyle = 'rgba(71, 85, 105, 0.22)';
+                    sCtx.stroke();
+                });
+
+                // Thanh gradient phổ năng lượng E_α (6–12 MeV)
+                const barGrad = sCtx.createLinearGradient(padL, 0, padL + plotW, 0);
+                barGrad.addColorStop(0.0, '#06b6d4');
+                barGrad.addColorStop(0.45, '#f59e0b');
+                barGrad.addColorStop(1.0, '#f43f5e');
+                sCtx.fillStyle = barGrad;
+                sCtx.globalAlpha = 0.65;
+                sCtx.fillRect(padL, padT + plotH + 4, plotW, 6);
+                sCtx.globalAlpha = 1;
+
+                // Nhãn trục hoành E_α (6–12 MeV)
+                sCtx.font = '10px "JetBrains Mono", monospace';
+                sCtx.textAlign = 'center';
+                [6.0, 7.5, 8.63, 10.0, 11.68, 12.0].forEach(m => {
+                    const r = (m - 6.0) / 6.0;
+                    const x = padL + r * plotW;
+                    const isPeak = m === 8.63 || m === 11.68;
+                    sCtx.fillStyle = isPeak ? '#fbbf24' : '#94a3b8';
+                    sCtx.fillText(`${m.toString().replace('.', ',')} MeV`, x, padT + plotH + 23);
+                    sCtx.beginPath();
+                    sCtx.moveTo(x, padT);
+                    sCtx.lineTo(x, padT + plotH);
+                    sCtx.strokeStyle = isPeak ? 'rgba(245, 158, 11, 0.35)' : 'rgba(71, 85, 105, 0.18)';
+                    sCtx.stroke();
+                });
+
+                let strokeCol = '#f43f5e';
+                let fillCol = 'rgba(244, 63, 94, 0.22)';
+                if (activeNhTab === 'ion') {
+                    strokeCol = '#f59e0b';
+                    fillCol = 'rgba(245, 158, 11, 0.20)';
+                } else if (activeNhTab === 'nh278') {
+                    strokeCol = '#06b6d4';
+                    fillCol = 'rgba(6, 182, 212, 0.22)';
+                } else if (activeNhTab === 'nh286') {
+                    strokeCol = '#6366f1';
+                    fillCol = 'rgba(99, 102, 241, 0.22)';
+                }
+
+                // Đường bao tiết diện σ (0,01–10 pb) - nét đứt màu lục lam/hổ phách
+                sCtx.save();
+                sCtx.setLineDash([5, 4]);
+                sCtx.beginPath();
+                for (let px = 0; px <= plotW; px++) {
+                    const r = px / plotW;
+                    const { sigmaNorm } = getNhChartValueAtRatio(r);
+                    const y = padT + plotH * (1 - sigmaNorm * 0.85);
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.strokeStyle = 'rgba(251, 191, 36, 0.72)';
+                sCtx.lineWidth = 1.8;
+                sCtx.stroke();
+                sCtx.restore();
+
+                // Vùng & đường phổ E_α
+                sCtx.beginPath();
+                sCtx.moveTo(padL, padT + plotH);
+                for (let px = 0; px <= plotW; px++) {
+                    const r = px / plotW;
+                    const { alphaInt } = getNhChartValueAtRatio(r);
+                    const y = padT + plotH * (1 - alphaInt);
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.lineTo(padL + plotW, padT + plotH);
+                sCtx.closePath();
+                sCtx.fillStyle = fillCol;
+                sCtx.fill();
+
+                sCtx.beginPath();
+                for (let px = 0; px <= plotW; px++) {
+                    const r = px / plotW;
+                    const { alphaInt } = getNhChartValueAtRatio(r);
+                    const y = padT + plotH * (1 - alphaInt);
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.strokeStyle = strokeCol;
+                sCtx.lineWidth = 2.5;
+                sCtx.stroke();
+
+                // Đường gióng chữ thập & tooltip
+                const hx = padL + nhHoverRatio * plotW;
+                const info = getNhChartValueAtRatio(nhHoverRatio);
+                const hy = padT + plotH * (1 - info.alphaInt);
+
+                sCtx.strokeStyle = 'rgba(248, 250, 252, 0.45)';
+                sCtx.setLineDash([3, 3]);
+                sCtx.beginPath();
+                sCtx.moveTo(hx, padT);
+                sCtx.lineTo(hx, padT + plotH);
+                sCtx.moveTo(padL, hy);
+                sCtx.lineTo(padL + plotW, hy);
+                sCtx.stroke();
+                sCtx.setLineDash([]);
+
+                sCtx.beginPath();
+                sCtx.arc(hx, hy, 5, 0, Math.PI * 2);
+                sCtx.fillStyle = strokeCol;
+                sCtx.fill();
+
+                const mevStr = info.mev.toFixed(2).replace('.', ',');
+                const sigStr = info.sigmaPb.toFixed(2).replace('.', ',');
+                const tipText = `${mevStr} MeV • ${Math.round(info.alphaInt * 100)}% • σ ~ ${sigStr} pb`;
+
+                sCtx.font = 'bold 10px "JetBrains Mono", monospace';
+                const tw = sCtx.measureText(tipText).width + 14;
+                const tx = Math.min(padL + plotW - tw - 4, Math.max(padL + 4, hx + 8));
+                const ty = Math.max(padT + 6, Math.min(padT + plotH - 24, hy - 22));
+                sCtx.fillStyle = 'rgba(2, 6, 23, 0.92)';
+                sCtx.strokeStyle = strokeCol;
+                sCtx.lineWidth = 1;
+                sCtx.beginPath();
+                sCtx.roundRect(tx, ty, tw, 18, 6);
+                sCtx.fill();
+                sCtx.stroke();
+                sCtx.fillStyle = '#f8fafc';
+                sCtx.textAlign = 'left';
+                sCtx.fillText(tipText, tx + 7, ty + 12);
+
+                nhSpecHoverReadout.textContent =
+                    `Năng lượng E_α: ${mevStr} MeV • Cường độ: ${Math.round(info.alphaInt * 100)}% • Tiết diện đường bao: ~${sigStr} pb (dải 0,01–10 pb)`;
+            }
+
+            nhSpecCanvas.addEventListener('mousemove', (e) => {
+                const rect = nhSpecCanvas.getBoundingClientRect();
+                const padL = 42;
+                const padR = 16;
+                const plotW = Math.max(40, rect.width - padL - padR);
+                nhHoverRatio = Math.min(1, Math.max(0, (e.clientX - rect.left - padL) / plotW));
+                drawNhSpectrumChart();
+            });
+
+            window.addEventListener('resize', drawNhSpectrumChart);
+            drawNhSpectrumChart();
+
+
+            // =========================================================================
+            // 4. PHÒNG THÍ NGHIỆM KHOA HỌC HAI CHẾ ĐỘ (#lab)
+            // Chế độ A: Tổng hợp hạt nhân & Năng lượng chùm tia (280–350 MeV)
+            // Chế độ B: Chuỗi phân rã α & So sánh Nhóm 13
+            // =========================================================================
+            const btnNhLabModeA = document.getElementById('btnNhLabModeA');
+            const btnNhLabModeB = document.getElementById('btnNhLabModeB');
+            const nhSynthesisPanel = document.getElementById('nhSynthesisPanel');
+            const nhDecayPanel = document.getElementById('nhDecayPanel');
+            const nh113LabNoteCard = document.getElementById('nh113LabNoteCard');
+            const nh113LabLeftTag = document.getElementById('nh113LabLeftTag');
+            const nh113LabRightTag = document.getElementById('nh113LabRightTag');
+
+            const nhReactionSelect = document.getElementById('nhReactionSelect');
+            const nhBeamSlider = document.getElementById('nhBeamSlider');
+            const nhBeamValue = document.getElementById('nhBeamValue');
+            const btnNhOptimalBeam = document.getElementById('btnNhOptimalBeam');
+            const nhExcitationReadout = document.getElementById('nhExcitationReadout');
+            const nhSurvivalReadout = document.getElementById('nhSurvivalReadout');
+            const nhCrossSectionReadout = document.getElementById('nhCrossSectionReadout');
+            const nhWeeklyEventsReadout = document.getElementById('nhWeeklyEventsReadout');
+
+            const btnChain278 = document.getElementById('btnChain278');
+            const btnChain286 = document.getElementById('btnChain286');
+            const nhChainSummaryBox = document.getElementById('nhChainSummaryBox');
+
+            const nh113LabCanvas = document.getElementById('nh113LabCanvas');
+            const lCtx = nh113LabCanvas.getContext('2d');
+            const nh113LabWrapper = document.getElementById('nh113-lab-wrapper');
+
+            let currentNhLabMode = 'synthesis'; // 'synthesis' | 'decay'
+            let nhReactionKey = 'bi70zn';       // 'bi70zn' | 'bk48ca_287mc'
+            let nhBeamMeV = 348.0;              // 280 .. 350 MeV
+            let activeDecayChain = '278nh';     // '278nh' | '286nh'
+
+            const nhReactionConfigs = {
+                bi70zn: {
+                    label: '²⁰⁹Bi + ⁷⁰Zn → ²⁷⁸Nh + 1n',
+                    targetLabel: 'Bia ²⁰⁹Bi',
+                    optBeam: 348.0,
+                    baseEStar: 12.6,
+                    peakSigma: 0.055,
+                    widthMeV: 6.5,
+                    survLabel: '~1,4 × 10⁻¹⁰ (1n)',
+                    channelNote: 'Kênh 1n lạnh (RIKEN)'
+                },
+                bk48ca_287mc: {
+                    label: '²⁴⁹Bk + ⁴⁸Ca → ²⁹³Mc + 4n → ²⁸⁷Mc → α → ²⁸³Nh',
+                    targetLabel: 'Bia ²⁴⁹Bk',
+                    optBeam: 285.0,
+                    baseEStar: 38.0,
+                    peakSigma: 2.80,
+                    widthMeV: 9.0,
+                    survLabel: '~6,2 × 10⁻⁹ (4n)',
+                    channelNote: 'Hợp hạch nóng qua ²⁸⁷Mc'
+                }
+            };
+
+            const decayChainsData = {
+                '278nh': {
+                    title: 'Chuỗi ²⁷⁸Nh (RIKEN 2004/2012): ²⁷⁸Nh → ²⁷⁴Rg → ²⁷⁰Mt → ²⁶⁶Bh → ²⁶²Db',
+                    desc: 'Phát xạ hạt α liên tiếp qua 4 bước từ ²⁷⁸Nh (t₁/₂ ≈ 1,4 ms, E_α ≈ 11,68 MeV) tới ²⁶²Db.',
+                    steps: [
+                        { nuclide: '²⁷⁸Nh', z: 113, n: 165, halfLife: '1,4 ms', eAlpha: '11,68 MeV', col: '#f43f5e' },
+                        { nuclide: '²⁷⁴Rg', z: 111, n: 163, halfLife: '6,4 ms', eAlpha: '11,15 MeV', col: '#f59e0b' },
+                        { nuclide: '²⁷⁰Mt', z: 109, n: 161, halfLife: '7,1 ms', eAlpha: '10,03 MeV', col: '#06b6d4' },
+                        { nuclide: '²⁶⁶Bh', z: 107, n: 159, halfLife: '~10 s',  eAlpha: '9,06 MeV',  col: '#6366f1' },
+                        { nuclide: '²⁶²Db', z: 105, n: 157, halfLife: '~34 s',  eAlpha: 'SF / α',    col: '#38bdf8' }
+                    ]
+                },
+                '286nh': {
+                    title: 'Chuỗi ²⁸⁶Nh (N = 173): ²⁸⁶Nh → ²⁸²Rg → ²⁷⁸Mt → ²⁷⁴Bh → ²⁷⁰Db',
+                    desc: 'Bắt đầu từ đồng vị sống lâu nhất ²⁸⁶Nh (t₁/₂ ≈ 9,5 s, E_α ≈ 8,63 MeV) với bước nhảy α dài hơn ở hạt nhân con.',
+                    steps: [
+                        { nuclide: '²⁸⁶Nh', z: 113, n: 173, halfLife: '9,5 s',  eAlpha: '8,63 MeV', col: '#f43f5e' },
+                        { nuclide: '²⁸²Rg', z: 111, n: 171, halfLife: '0,5 s',  eAlpha: '9,00 MeV', col: '#f59e0b' },
+                        { nuclide: '²⁷⁸Mt', z: 109, n: 169, halfLife: '~4,5 s', eAlpha: '9,46 MeV', col: '#06b6d4' },
+                        { nuclide: '²⁷⁴Bh', z: 107, n: 167, halfLife: '~54 s', eAlpha: '8,80 MeV', col: '#6366f1' },
+                        { nuclide: '²⁷⁰Db', z: 105, n: 165, halfLife: '~1 giờ', eAlpha: 'SF / α',   col: '#38bdf8' }
+                    ]
+                }
+            };
+
+            function computeNhSynthesisMetrics() {
+                const cfg = nhReactionConfigs[nhReactionKey];
+                const deltaE = nhBeamMeV - cfg.optBeam;
+                const eStar = Math.max(5.0, cfg.baseEStar + deltaE * 0.72);
+                const gauss = Math.exp(-Math.pow(deltaE / cfg.widthMeV, 2));
+                const sigmaPb = Math.max(0.002, cfg.peakSigma * gauss);
+                const eventsPerWeek = sigmaPb * 6.4;
+                return { cfg, eStar, sigmaPb, eventsPerWeek, gauss };
+            }
+
+            function updateNh113LabReadouts() {
+                nhBeamValue.textContent = `${nhBeamMeV.toFixed(1).replace('.', ',')} MeV`;
+                const syn = computeNhSynthesisMetrics();
+                nhExcitationReadout.textContent = `~${syn.eStar.toFixed(1).replace('.', ',')} MeV (${syn.cfg.channelNote})`;
+                nhSurvivalReadout.textContent = syn.cfg.survLabel;
+                const fbVal = Math.round(syn.sigmaPb * 1000);
+                nhCrossSectionReadout.textContent = `~${syn.sigmaPb.toFixed(3).replace('.', ',')} pb (${fbVal} fb)`;
+                nhWeeklyEventsReadout.textContent = syn.eventsPerWeek >= 0.05
+                    ? `~${syn.eventsPerWeek.toFixed(2).replace('.', ',')} sự kiện / tuần`
+                    : '< 0,02 sự kiện / tuần';
+
+                const chain = decayChainsData[activeDecayChain];
+                nhChainSummaryBox.innerHTML = `<div class="text-amber-300 font-bold">${chain.title}</div><div class="text-[11px] text-slate-300 font-sans pt-0.5">${chain.desc}</div>`;
+            }
+
+            document.querySelectorAll('.nh-beam-preset').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const b = parseFloat(btn.getAttribute('data-nh-beam'));
+                    if (b === 285) {
+                        nhReactionKey = 'bk48ca_287mc';
+                        nhReactionSelect.value = 'bk48ca_287mc';
+                    } else {
+                        nhReactionKey = 'bi70zn';
+                        nhReactionSelect.value = 'bi70zn';
+                    }
+                    nhBeamMeV = b;
+                    nhBeamSlider.value = b;
+                    updateNh113LabReadouts();
+                });
+            });
+
+            btnNhOptimalBeam.addEventListener('click', () => {
+                const opt = nhReactionConfigs[nhReactionKey].optBeam;
+                nhBeamMeV = opt;
+                nhBeamSlider.value = opt;
+                updateNh113LabReadouts();
+            });
+
+            btnChain278.addEventListener('click', () => {
+                activeDecayChain = '278nh';
+                btnChain278.className = 'p-2.5 rounded-xl bg-amber-400 text-slate-950 font-bold border border-amber-300 text-left transition-all cursor-pointer';
+                btnChain286.className = 'p-2.5 rounded-xl bg-slate-900 text-cyan-300 hover:text-white font-bold border border-slate-700 text-left transition-all cursor-pointer';
+                updateNh113LabReadouts();
+            });
+
+            btnChain286.addEventListener('click', () => {
+                activeDecayChain = '286nh';
+                btnChain286.className = 'p-2.5 rounded-xl bg-cyan-400 text-slate-950 font-bold border border-cyan-300 text-left transition-all cursor-pointer';
+                btnChain278.className = 'p-2.5 rounded-xl bg-slate-900 text-amber-300 hover:text-white font-bold border border-slate-700 text-left transition-all cursor-pointer';
+                updateNh113LabReadouts();
+            });
+
+            btnNhLabModeA.addEventListener('click', () => {
+                currentNhLabMode = 'synthesis';
+                btnNhLabModeA.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-rose-400 text-slate-950 shadow-nh113-rose transition-all cursor-pointer';
+                btnNhLabModeB.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-cyan-300 hover:text-white transition-all cursor-pointer';
+                nhSynthesisPanel.classList.remove('hidden');
+                nhDecayPanel.classList.add('hidden');
+                nh113LabNoteCard.innerHTML = '<strong class="text-rose-300">Hợp hạch lạnh tại RIKEN:</strong> Phản ứng <span class="font-mono text-amber-300">²⁰⁹Bi + ⁷⁰Zn → ²⁷⁸Nh + 1n</span> đòi hỏi cường độ chùm tia rất lớn và bộ tách GARIS độ truyền dẫn cao vì tiết diện tổng hợp chỉ ở mức vài chục femtobarn (~0,02–0,08 pb).';
+                nh113LabLeftTag.textContent = 'CHẾ ĐỘ A: TỔNG HỢP & CHÙM TIA (280–350 MeV)';
+                nh113LabLeftTag.className = 'text-rose-300';
+                nh113LabRightTag.textContent = '²⁰⁹Bi+⁷⁰Zn • ²⁴⁹Bk+⁴⁸Ca / ²⁸⁷Mc';
+            });
+
+            btnNhLabModeB.addEventListener('click', () => {
+                currentNhLabMode = 'decay';
+                btnNhLabModeB.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-cyan-400 text-slate-950 shadow-nh113-cyan transition-all cursor-pointer';
+                btnNhLabModeA.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-rose-300 hover:text-white transition-all cursor-pointer';
+                nhDecayPanel.classList.remove('hidden');
+                nhSynthesisPanel.classList.add('hidden');
+                nh113LabNoteCard.innerHTML = '<strong class="text-cyan-300">Chuỗi phân rã alpha nối tiếp:</strong> Mỗi hạt α (⁴He) phát ra làm giảm 2 proton và 2 neutron, liên kết các đồng vị Nihonium với Rontgeni (Z=111), Meitneri (Z=109), Bori (Z=107) và Dubni (Z=105).';
+                nh113LabLeftTag.textContent = 'CHẾ ĐỘ B: CHUỖI PHÂN RÃ α & NHÓM 13';
+                nh113LabLeftTag.className = 'text-cyan-300';
+                nh113LabRightTag.textContent = 'Nh (113) → Rg (111) → Mt (109) → Bh (107) → Db (105)';
+            });
+
+            nhReactionSelect.addEventListener('change', (e) => {
+                nhReactionKey = e.target.value;
+                updateNh113LabReadouts();
+            });
+
+            nhBeamSlider.addEventListener('input', (e) => {
+                nhBeamMeV = parseFloat(e.target.value);
+                updateNh113LabReadouts();
+            });
+
+            function resizeNh113LabCanvas() {
+                const rect = nh113LabWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                nh113LabCanvas.width = rect.width * dpr;
+                nh113LabCanvas.height = rect.height * dpr;
+                lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeNh113LabCanvas);
+            resizeNh113LabCanvas();
+
+            function renderNh113Lab(timestamp) {
+                const dpr = window.devicePixelRatio || 1;
+                const width = nh113LabCanvas.width / dpr;
+                const height = nh113LabCanvas.height / dpr;
+                if (width === 0 || height === 0) {
+                    requestAnimationFrame(renderNh113Lab);
+                    return;
+                }
+
+                lCtx.clearRect(0, 0, width, height);
+
+                const padX = 24;
+                const topY = 24;
+                const boxW = Math.max(160, width - padX * 2);
+                const boxH = Math.max(160, height - 105);
+
+                if (currentNhLabMode === 'synthesis') {
+                    const syn = computeNhSynthesisMetrics();
+                    lCtx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+                    lCtx.strokeStyle = 'rgba(244, 63, 94, 0.45)';
+                    lCtx.lineWidth = 1.6;
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, topY, boxW, boxH, 14);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    // Mô phỏng ống gia tốc RILAC -> bia Bi/Bk -> bộ tách GARIS -> đầu dò Nh
+                    const laneY = topY + boxH * 0.34;
+                    const startX = padX + 34;
+                    const targetX = padX + boxW * 0.46;
+                    const sepX = padX + boxW * 0.68;
+                    const detX = padX + boxW - 38;
+
+                    lCtx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+                    lCtx.lineWidth = 8;
+                    lCtx.beginPath();
+                    lCtx.moveTo(startX, laneY);
+                    lCtx.lineTo(detX, laneY);
+                    lCtx.stroke();
+
+                    lCtx.fillStyle = 'rgba(244, 63, 94, 0.35)';
+                    lCtx.strokeStyle = '#f43f5e';
+                    lCtx.lineWidth = 2;
+                    lCtx.fillRect(targetX - 5, laneY - 24, 10, 48);
+                    lCtx.strokeRect(targetX - 5, laneY - 24, 10, 48);
+                    lCtx.font = 'bold 10px "JetBrains Mono", monospace';
+                    lCtx.textAlign = 'center';
+                    lCtx.fillStyle = '#fecdd3';
+                    lCtx.fillText(syn.cfg.targetLabel, targetX, laneY - 30);
+
+                    lCtx.fillStyle = 'rgba(6, 182, 212, 0.25)';
+                    lCtx.strokeStyle = '#06b6d4';
+                    lCtx.fillRect(sepX - 18, laneY - 18, 36, 36);
+                    lCtx.strokeRect(sepX - 18, laneY - 18, 36, 36);
+                    lCtx.fillStyle = '#a5f3fc';
+                    lCtx.fillText('GARIS', sepX, laneY - 24);
+
+                    lCtx.fillStyle = 'rgba(245, 158, 11, 0.35)';
+                    lCtx.strokeStyle = '#f59e0b';
+                    lCtx.fillRect(detX - 6, laneY - 22, 12, 44);
+                    lCtx.strokeRect(detX - 6, laneY - 22, 12, 44);
+                    lCtx.fillStyle = '#fde68a';
+                    lCtx.fillText('Đầu dò', detX, laneY - 28);
+
+                    const speedFactor = 0.0010 + ((nhBeamMeV - 280) / 70) * 0.0015;
+                    for (let i = 0; i < 5; i++) {
+                        const prog = ((timestamp * speedFactor + i * 0.2) % 1);
+                        const ix = startX + prog * (targetX - startX);
+                        lCtx.beginPath();
+                        lCtx.arc(ix, laneY, 3.8, 0, Math.PI * 2);
+                        lCtx.fillStyle = '#fb7185';
+                        lCtx.fill();
+                    }
+
+                    const recProg = ((timestamp * 0.0009) % 1);
+                    const rx = targetX + recProg * (detX - targetX);
+                    lCtx.beginPath();
+                    lCtx.arc(rx, laneY, 4.5 + syn.gauss * 3.5, 0, Math.PI * 2);
+                    lCtx.fillStyle = syn.gauss > 0.45 ? '#f59e0b' : '#64748b';
+                    lCtx.fill();
+
+                    const barX = padX + 22;
+                    const barW = boxW - 44;
+                    const barY = topY + boxH * 0.72;
+                    lCtx.textAlign = 'left';
+                    lCtx.font = '10px "JetBrains Mono", monospace';
+                    lCtx.fillStyle = '#cbd5e1';
+                    lCtx.fillText(`Độ khớp cộng hưởng: ${Math.round(syn.gauss * 100)}% • Tiết diện σ ≈ ${syn.sigmaPb.toFixed(3).replace('.', ',')} pb`, barX, barY - 8);
+
+                    lCtx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+                    lCtx.beginPath();
+                    lCtx.roundRect(barX, barY, barW, 12, 6);
+                    lCtx.fill();
+
+                    lCtx.fillStyle = syn.gauss > 0.6 ? '#fb7185' : (syn.gauss > 0.25 ? '#f59e0b' : '#38bdf8');
+                    lCtx.beginPath();
+                    lCtx.roundRect(barX, barY, Math.max(6, syn.gauss * barW), 12, 6);
+                    lCtx.fill();
+
+                    lCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    lCtx.fillStyle = '#fecdd3';
+                    lCtx.fillText(
+                        `KÊNH: ${syn.cfg.label} • E_chùm = ${nhBeamMeV.toFixed(1).replace('.', ',')} MeV`,
+                        padX,
+                        topY + boxH + 22
+                    );
+                    lCtx.fillStyle = '#fde68a';
+                    lCtx.fillText(
+                        `E* ≈ ${syn.eStar.toFixed(1).replace('.', ',')} MeV • σ ≈ ${syn.sigmaPb.toFixed(3).replace('.', ',')} pb • ~${syn.eventsPerWeek.toFixed(2).replace('.', ',')} SỰ KIỆN/TUẦN`,
+                        padX,
+                        topY + boxH + 38
+                    );
+                } else {
+                    // Mô phỏng chuỗi phân rã alpha 5 hạt nhân con (Nh -> Rg -> Mt -> Bh -> Db)
+                    const chain = decayChainsData[activeDecayChain];
+                    lCtx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+                    lCtx.strokeStyle = 'rgba(6, 182, 212, 0.45)';
+                    lCtx.lineWidth = 1.6;
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, topY, boxW, boxH, 14);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    const stepCount = chain.steps.length;
+                    const innerPad = 24;
+                    const availW = Math.max(120, boxW - innerPad * 2);
+                    const slotW = availW / stepCount;
+                    const midY = topY + boxH * 0.46;
+                    const activeIdx = Math.floor((timestamp * 0.00085) % stepCount);
+
+                    chain.steps.forEach((st, idx) => {
+                        const sx = padX + innerPad + idx * slotW + slotW * 0.5;
+                        const isCur = idx === activeIdx;
+                        const rad = Math.min(24, slotW * 0.34);
+
+                        if (idx < stepCount - 1) {
+                            const nextX = padX + innerPad + (idx + 1) * slotW + slotW * 0.5;
+                            lCtx.strokeStyle = 'rgba(251, 191, 36, 0.65)';
+                            lCtx.lineWidth = 2;
+                            lCtx.beginPath();
+                            lCtx.moveTo(sx + rad + 4, midY);
+                            lCtx.lineTo(nextX - rad - 4, midY);
+                            lCtx.stroke();
+
+                            lCtx.font = 'bold 9px "JetBrains Mono", monospace';
+                            lCtx.textAlign = 'center';
+                            lCtx.fillStyle = '#fde68a';
+                            lCtx.fillText('α', (sx + nextX) * 0.5, midY - 8);
+                        }
+
+                        lCtx.beginPath();
+                        lCtx.arc(sx, midY, rad, 0, Math.PI * 2);
+                        lCtx.fillStyle = isCur ? st.col : 'rgba(30, 41, 59, 0.95)';
+                        lCtx.fill();
+                        lCtx.lineWidth = isCur ? 3 : 1.6;
+                        lCtx.strokeStyle = st.col;
+                        lCtx.stroke();
+
+                        lCtx.font = 'bold 10px "JetBrains Mono", monospace';
+                        lCtx.textAlign = 'center';
+                        lCtx.fillStyle = isCur ? '#020617' : '#ffffff';
+                        lCtx.fillText(st.nuclide, sx, midY + 3);
+
+                        lCtx.font = '9px "JetBrains Mono", monospace';
+                        lCtx.fillStyle = '#cbd5e1';
+                        lCtx.fillText(`t½ ${st.halfLife}`, sx, midY + rad + 15);
+                        lCtx.fillStyle = '#94a3b8';
+                        lCtx.fillText(st.eAlpha, sx, midY + rad + 27);
+                    });
+
+                    lCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    lCtx.textAlign = 'left';
+                    lCtx.fillStyle = '#fde68a';
+                    lCtx.fillText(
+                        `CHUỖI PHÂN RÃ: ${chain.title}`,
+                        padX,
+                        topY + boxH + 22
+                    );
+                    lCtx.fillStyle = '#a5f3fc';
+                    lCtx.fillText(
+                        'MỖI BƯỚC α: ΔZ = -2, ΔA = -4 • KẾT THÚC TẠI DUBNIUM (Z = 105)',
+                        padX,
+                        topY + boxH + 38
+                    );
+                }
+
+                requestAnimationFrame(renderNh113Lab);
+            }
+
+            updateNh113LabReadouts();
+            requestAnimationFrame(renderNh113Lab);
+
+
+            // =========================================================================
+            // 5. BÀI TRẮC NGHIỆM 3 CÂU HỎI VỀ NIHONIUM (Nh - 113) (#quiz)
+            // =========================================================================
+            const nh113QuizQuestions = [
+                {
+                    question: '1. Nihonium (Nh, Z = 113) được phát hiện bởi nhóm nghiên cứu nào và đặt tên theo ý nghĩa gì?',
+                    options: [
+                        'Nhóm Kosuke Morita tại Trung tâm RIKEN Nishina (Nhật Bản), đặt tên theo "Nihon" (tên tiếng Nhật của Nhật Bản) và được IUPAC công nhận năm 2016',
+                        'Nhóm nghiên cứu khoáng vật học khai thác trực tiếp từ quặng Bismuth tự nhiên',
+                        'Đặt tên theo nhà hóa học người Pháp Antoine Lavoisier'
+                    ],
+                    correct: 0,
+                    explanation: 'Chính xác! Nhóm của Kosuke Morita tại RIKEN Nishina Center (Nhật Bản) đã quan sát chuỗi phân rã của ²⁷⁸Nh từ phản ứng ²⁰⁹Bi(⁷⁰Zn, n)²⁷⁸Nh (2004, 2012), và IUPAC công nhận tên Nihonium (Nh) vào năm 2016.'
+                },
+                {
+                    question: '2. Cấu hình electron lớp ngoài cùng của Nihonium (Z = 113) là gì và hiệu ứng tương đối tính ảnh hưởng ra sao?',
+                    options: [
+                        '[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹ — sự tách spin-quỹ đạo làm hạ thấp mức 7p₁/₂ và co rút 7s², giúp trạng thái Nh⁺ trở nên nổi bật',
+                        '[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹ — không chịu ảnh hưởng tương đối tính',
+                        '[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶ — là một khí hiếm trơ hoàn toàn'
+                    ],
+                    correct: 0,
+                    explanation: 'Đúng vậy! Nihonium thuộc Nhóm 13, Chu kỳ 7, khối p với cấu hình [Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹; hiệu ứng tương đối tính mạnh tách mức 7p thành 7p₁/₂ và 7p₃/₂ đồng thời co rút cặp 7s².'
+                },
+                {
+                    question: '3. Đồng vị sống lâu nhất đã biết của Nihonium là đồng vị nào và phân rã theo cơ chế chính nào?',
+                    options: [
+                        '²⁸⁶Nh (173 neutron) với chu kỳ bán rã khoảng 9,5 giây, phân rã chủ yếu qua phát xạ hạt alpha (α)',
+                        '²⁷⁸Nh với chu kỳ bán rã hàng triệu năm và phân rã beta trừ',
+                        '²⁸⁰Nh bền vững không phóng xạ'
+                    ],
+                    correct: 0,
+                    explanation: 'Tuyệt vời! Đồng vị ²⁸⁶Nh (N = 173) có chu kỳ bán rã dài nhất đã biết của Nihonium (t₁/₂ ≈ 9,5 s) và phân rã chủ yếu bằng phát xạ hạt alpha (α).'
+                }
+            ];
+
+            const nh113QuizContainer = document.getElementById('nh113QuizContainer');
+            const nh113QuizScore = document.getElementById('nh113QuizScore');
+            const resetNh113QuizBtn = document.getElementById('resetNh113QuizBtn');
+            let nh113UserAnswers = [null, null, null];
+
+            function renderNh113Quiz() {
+                nh113QuizContainer.innerHTML = '';
+                let score = 0;
+                nh113UserAnswers.forEach((ans, idx) => {
+                    if (ans === nh113QuizQuestions[idx].correct) score++;
+                });
+                nh113QuizScore.textContent = `${score} / ${nh113QuizQuestions.length}`;
+
+                nh113QuizQuestions.forEach((q, qIdx) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-5 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-col justify-between space-y-4';
+
+                    const title = document.createElement('h4');
+                    title.className = 'font-bold text-white text-sm sm:text-base leading-snug';
+                    title.textContent = q.question;
+                    card.appendChild(title);
+
+                    const optsBox = document.createElement('div');
+                    optsBox.className = 'space-y-2';
+
+                    q.options.forEach((optText, oIdx) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        const chosen = nh113UserAnswers[qIdx];
+                        const answered = chosen !== null;
+
+                        let cls = 'w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer ';
+                        if (!answered) {
+                            cls += 'bg-slate-900/90 border-slate-800 hover:border-rose-400/60 text-slate-200';
+                        } else if (oIdx === q.correct) {
+                            cls += 'bg-emerald-950/75 border-emerald-400 text-emerald-200 font-semibold';
+                        } else if (oIdx === chosen) {
+                            cls += 'bg-rose-950/75 border-rose-500 text-rose-200';
+                        } else {
+                            cls += 'bg-slate-900/40 border-slate-800/60 text-slate-500';
+                        }
+
+                        btn.className = cls;
+                        btn.textContent = optText;
+                        btn.disabled = answered;
+                        btn.addEventListener('click', () => {
+                            nh113UserAnswers[qIdx] = oIdx;
+                            renderNh113Quiz();
+                        });
+                        optsBox.appendChild(btn);
+                    });
+
+                    card.appendChild(optsBox);
+
+                    const fb = document.createElement('div');
+                    if (nh113UserAnswers[qIdx] !== null) {
+                        const ok = nh113UserAnswers[qIdx] === q.correct;
+                        fb.className = `p-3 rounded-xl text-xs leading-relaxed ${
+                            ok
+                                ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300'
+                                : 'bg-rose-500/10 border border-rose-500/30 text-rose-300'
+                        }`;
+                        fb.innerHTML = `<strong>${ok ? 'Chính xác!' : 'Chưa đúng!'}</strong> ${q.explanation}`;
+                    } else {
+                        fb.className = 'text-[11px] font-mono text-slate-500';
+                        fb.textContent = 'Nhấp vào một đáp án để chấm điểm, nhận phản hồi và xem giải thích.';
+                    }
+                    card.appendChild(fb);
+
+                    nh113QuizContainer.appendChild(card);
+                });
+            }
+
+            resetNh113QuizBtn.addEventListener('click', () => {
+                nh113UserAnswers = [null, null, null];
+                renderNh113Quiz();
+            });
+
+            renderNh113Quiz();
+        });
+    </script>
+</body>
+</html>
